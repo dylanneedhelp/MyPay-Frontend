@@ -1,0 +1,752 @@
+@import '../../styles/variables';
+
+/* ==========================================================================
+   DASHBOARD DESIGN SYSTEM - HANDSHAKE STYLE
+   "neon highlighter on white paper"
+   - Canvas: #ffffff (Pure White)
+   - Primary Text: #14151c (Carbon Ink)
+   - Helper Text: #666666 (Ash)
+   - Accent: #d3fb52 (Voltage Lime - active actions, active pills)
+   - Hairline: 1px solid #e5e5e5
+   - Radii: 24px cards & inputs, 8px buttons, 9999px tags & pills
+   - Numbers: Big, bold, font-variant-numeric: tabular-nums
+   - Zero drop-shadow on cards, depth from radius + hairline borders
+   ========================================================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: #14151c;
+
+  /* Top Control Row */
+  .topActionRow,
+  .topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 22px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+
+    :global([data-theme="dark"]) & {
+      background: #15161e !important;
+      border: 1px solid #282a39 !important;
+      border-radius: 20px !important;
+      color: #ffffff !important;
+
+      .roleBadge {
+        background: #1e202f;
+        color: #ffffff;
+        border-color: #2d3148;
+      }
+
+      .roleAdmin {
+        background: #14151c !important;
+        color: #d3fb52 !important;
+        border-color: rgba(211, 251, 82, 0.4) !important;
+      }
+
+      .roleDesc {
+        color: #9ba1b0 !important;
+      }
+
+      .refreshBtn {
+        background: #1e202f;
+        color: #ffffff;
+        border-color: #2d3148;
+
+        &:hover {
+          background: #282a39;
+          border-color: #ffffff;
+        }
+      }
+    }
+
+    .roleInfo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .roleBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: #f4f4f5;
+        color: #14151c;
+        border: 1px solid #e5e5e5;
+      }
+
+      .roleAdmin { 
+        background: #14151c; 
+        color: #d3fb52; 
+        border-color: #14151c; 
+      }
+      .roleAppraiser { 
+        background: #f4f4f5; 
+        color: #14151c; 
+        border-color: #e5e5e5; 
+      }
+      .roleApprover { 
+        background: #f4f4f5; 
+        color: #14151c; 
+        border-color: #e5e5e5; 
+      }
+      .roleAccountant { 
+        background: #f4f4f5; 
+        color: #14151c; 
+        border-color: #e5e5e5; 
+      }
+
+      .roleDesc {
+        font-size: 13.5px;
+        color: #666666;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    .topBarActions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+
+      .periodToggle {
+        display: inline-flex;
+        background: #f4f4f5;
+        border-radius: 8px;
+        padding: 3px;
+        gap: 2px;
+        border: 1px solid #e5e5e5;
+
+        .periodBtn {
+          padding: 6px 14px;
+          font-size: 12px;
+          font-weight: 500;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          background: transparent;
+          color: #666666;
+          transition: all 0.15s ease;
+
+          &:hover {
+            color: #14151c;
+          }
+
+          &.active {
+            background: #d3fb52;
+            color: #000000;
+            font-weight: 700;
+            border: 1px solid #14151c;
+          }
+        }
+      }
+
+      .refreshBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border: 1px solid #e5e5e5;
+        background: #ffffff;
+        color: #14151c;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background: #f4f4f5;
+          border-color: #14151c;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .spinning {
+          animation: spin 0.8s linear infinite;
+        }
+      }
+    }
+  }
+
+  /* Metric Cards Grid with Visual Hierarchy */
+  .statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+
+    /* Base Metric Card */
+    .statCard {
+      padding: 22px 24px;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #e5e5e5;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .cardHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+
+        .headerLeft {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        h3 {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 600;
+          color: #666666;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        .timeframeBadge {
+          font-size: 11px;
+          font-weight: 600;
+          color: #666666;
+          font-variant-numeric: tabular-nums;
+          background: #f4f4f5;
+          padding: 3px 8px;
+          border-radius: 9999px;
+          border: 1px solid #e5e5e5;
+
+          :global([data-theme="dark"]) & {
+            background: #1e202b !important;
+            border-color: #282a39 !important;
+            color: #f4f5f8 !important;
+          }
+        }
+
+        .icon {
+          color: #14151c;
+        }
+      }
+
+      .cardBody {
+        .valueRow {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 8px;
+        }
+
+        .value {
+          font-size: 28px;
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          color: #14151c;
+          margin: 0;
+          line-height: 1.1;
+          font-variant-numeric: tabular-nums;
+          font-feature-settings: "tnum";
+        }
+
+        .skeletonValue {
+          height: 34px;
+          width: 120px;
+          background-color: #f4f4f5;
+          border-radius: 8px;
+          margin-bottom: 6px;
+          animation: pulse 1.5s infinite;
+        }
+
+        .sparklineWrapper {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+        }
+
+        .description {
+          margin: 0;
+          font-size: 12.5px;
+          color: #666666;
+          line-height: 1.4;
+          letter-spacing: -0.01em;
+        }
+      }
+
+      /* HERO METRIC CARD */
+      &.heroCard {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        position: relative;
+
+        .cardHeader {
+          h3 {
+            color: #666666;
+            font-weight: 600;
+          }
+
+          .timeframeBadge {
+            background: #f4f4f5;
+            color: #666666;
+            border-color: #e5e5e5;
+            font-weight: 600;
+
+            :global([data-theme="dark"]) & {
+              background: #1e202b !important;
+              color: #f4f5f8 !important;
+              border-color: #282a39 !important;
+            }
+          }
+
+          .icon {
+            color: #14151c;
+          }
+        }
+
+        .cardBody {
+          .value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #14151c;
+          }
+
+          .description {
+            color: #666666;
+            font-weight: 400;
+          }
+        }
+
+        :global([data-theme="dark"]) & {
+          background: #15161e !important;
+          border-color: #282a39 !important;
+
+          .cardHeader {
+            h3 {
+              color: #f4f5f8 !important;
+            }
+
+            .timeframeBadge {
+              background: #d3fb52 !important;
+              color: #000000 !important;
+              border-color: #d3fb52 !important;
+            }
+
+            .icon {
+              color: #d3fb52 !important;
+            }
+          }
+
+          .cardBody {
+            .value {
+              color: #f4f5f8 !important;
+            }
+
+            .description {
+              color: #9ba1b0 !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Charts Grid */
+  .chartsGrid {
+    display: grid;
+    grid-template-columns: 2fr 1.25fr;
+    gap: 20px;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bottomChartsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Standard Chart Card */
+  .chartCard {
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e5e5e5;
+    box-shadow: none;
+    min-height: 350px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #14151c;
+      }
+
+      .chartMeta {
+        font-size: 12px;
+        color: #666666;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .chartContainer {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .skeletonChart {
+      width: 100%;
+      height: 280px;
+      background-color: #f4f4f5;
+      border-radius: 12px;
+      animation: pulse 1.5s infinite;
+    }
+  }
+
+  /* Queue Table Card */
+  .queueTableCard {
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e5e5e5;
+    box-shadow: none;
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+
+      h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #14151c;
+      }
+
+      .queueCountBadge {
+        background: #f4f4f5;
+        color: #14151c;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        border: 1px solid #e5e5e5;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .tableWrap {
+      overflow-x: auto;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th {
+        text-align: left;
+        padding: 12px 14px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #666666;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+      }
+
+      td {
+        padding: 13px 14px;
+        font-size: 13.5px;
+        color: #14151c;
+        border-bottom: 1px solid #f4f4f5;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum";
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background-color: #fafafa;
+      }
+
+      .actionBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        background: #14151c;
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background: #000000;
+          color: #d3fb52;
+        }
+      }
+
+      .scoreBadge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .scoreHigh { 
+        background: #f0fdf4; 
+        color: #166534; 
+        border: 1px solid #bbf7d0; 
+      }
+      .scoreMed { 
+        background: #fefce8; 
+        color: #a16207; 
+        border: 1px solid #fef08a; 
+      }
+      .scoreLow { 
+        background: #fef2f2; 
+        color: #b91c1c; 
+        border: 1px solid #fecaca; 
+      }
+    }
+
+    .emptyQueue {
+      text-align: center;
+      padding: 36px 16px;
+      color: #666666;
+      font-size: 13.5px;
+    }
+  }
+
+  /* Executive Liquidity Monitor Card */
+  .fundAlertCard {
+    background: #052326;
+    color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+
+    .fundHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      svg {
+        color: #d3fb52 !important;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.9);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .statusTag {
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tagSafe { 
+        background: rgba(211, 251, 82, 0.2); 
+        color: #d3fb52; 
+        border: 1px solid rgba(211, 251, 82, 0.4); 
+      }
+      .tagWarning { 
+        background: rgba(234, 179, 8, 0.2); 
+        color: #fde047; 
+        border: 1px solid rgba(234, 179, 8, 0.4); 
+      }
+      .tagDanger { 
+        background: rgba(239, 68, 68, 0.2); 
+        color: #f87171; 
+        border: 1px solid rgba(239, 68, 68, 0.4); 
+      }
+    }
+
+    .fundValue {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .fundSub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+    }
+  }
+
+  /* ==============================
+     QUEUE TABLE CARD (Approver, Appraiser, Accountant)
+  ============================== */
+  .queueTableCard {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 24px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    margin-top: 24px;
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #14151c;
+      }
+
+      .queueCountBadge {
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background: #f4f4f5;
+        color: #14151c;
+        border: 1px solid #e5e5e5;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    .tableWrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+
+      th {
+        padding: 12px 16px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #666666;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 14px 16px;
+        font-size: 13px;
+        color: #14151c;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+      }
+
+      tr:hover {
+        background-color: #fafafa;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .emptyQueue {
+        text-align: center;
+        padding: 40px 16px;
+        color: #666666;
+        font-size: 13.5px;
+      }
+
+      .actionBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 8px;
+        background: #14151c;
+        color: #ffffff;
+        text-decoration: none;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background: #000000;
+        }
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}

@@ -1,0 +1,651 @@
+@import '../../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 20px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modalContent {
+  background: #ffffff;
+  width: 100%;
+  max-width: 1080px;
+  height: 88vh;
+  max-height: 820px;
+  border-radius: 24px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: $font-family;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+
+  .headerTitleBox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .iconCircle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #d3fb52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .ticketBadge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      border: 1px solid #e2e8f0;
+    }
+  }
+
+  .closeBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    padding: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+  }
+}
+
+.modalBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+}
+
+/* LEFT COLUMN: TICKET DETAILS & ACTION FORM */
+.leftPane {
+  background: #fafafa;
+  border-right: 1px solid #f1f5f9;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+    margin: 10px 0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.sectionBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+
+  .infoLabel {
+    color: #64748b;
+  }
+  .infoValue {
+    font-weight: 600;
+    color: #0f172a;
+    text-align: right;
+  }
+}
+
+.subjectText {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.descText {
+  font-size: 0.875rem;
+  color: #334155;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 1.5;
+  border: 1px solid #edf2f7;
+  white-space: pre-wrap;
+}
+
+.actionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  label {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  select, input, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    color: #0f172a;
+    background: #ffffff;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s;
+
+    &:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+.updateBtn {
+  width: 100%;
+  padding: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #1e293b;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* RIGHT COLUMN: REALTIME CONVERSATION CHAT */
+.rightPane {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.chatHeader {
+  padding: 14px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+}
+
+.messagesList {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f8fafc;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+    margin: 10px 0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.msgItem {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+
+  &.fromCustomer {
+    align-self: flex-start;
+
+    .msgBubble {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-top-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+  }
+
+  &.fromStaff {
+    align-self: flex-end;
+
+    .msgBubble {
+      background: #0f172a;
+      color: #ffffff;
+      border-top-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    .msgSender {
+      text-align: right;
+    }
+  }
+}
+
+.msgSender {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+  padding: 0 4px;
+}
+
+.msgBubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msgTime {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.chatFooter {
+  padding: 16px 24px;
+  border-top: 1px solid #f1f5f9;
+  background: #ffffff;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  textarea {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background: #f8fafc;
+    font-family: inherit;
+    resize: none;
+    min-height: 48px;
+    max-height: 96px;
+    outline: none;
+    transition: all 0.2s;
+
+    &:focus {
+      background: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+  }
+
+  .sendBtn {
+    background: #0f172a;
+    color: #d3fb52;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+
+    &:hover:not(:disabled) {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST & ACCESSIBILITY
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .modalContent {
+    background: #15161e;
+    border: 1px solid #282a39;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .modalHeader {
+    background: #14151c;
+    border-color: #282a39;
+
+    .headerTitleBox {
+      .iconCircle {
+        background: #232535;
+        color: #d3fb52;
+        box-shadow: none;
+        border: 1px solid #3d425b;
+      }
+
+      h2 {
+        color: #f4f5f8;
+      }
+
+      .ticketBadge {
+        background: #232535;
+        color: #d3fb52;
+        border-color: #3d425b;
+      }
+    }
+
+    .closeBtn {
+      color: #9ba1b0;
+      &:hover {
+        background: #282a39;
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .modalBody {
+    .leftPane {
+      background: #15161e;
+      border-color: #282a39;
+
+      .sectionBox {
+        background: #1b1c26;
+        border-color: #282a39;
+
+        .sectionTitle {
+          color: #9ba1b0;
+        }
+
+        .infoRow {
+          .infoLabel {
+            color: #9ba1b0;
+          }
+          .infoValue {
+            color: #f4f5f8;
+          }
+        }
+
+        .subjectText {
+          color: #f4f5f8;
+        }
+
+        .descText {
+          background: #15161e;
+          border-color: #282a39;
+          color: #f4f5f8;
+        }
+      }
+
+      .actionForm {
+        label {
+          color: #f4f5f8;
+        }
+
+        select,
+        input,
+        textarea {
+          background-color: #15161e;
+          border-color: #282a39;
+          color: #f4f5f8;
+
+          &::placeholder {
+            color: #64748b;
+          }
+
+          &:focus {
+            border-color: #d3fb52;
+            box-shadow: 0 0 0 2px rgba(211, 251, 82, 0.2);
+          }
+        }
+
+        .updateBtn {
+          background: #d3fb52;
+          color: #14151c;
+
+          &:hover:not(:disabled) {
+            background: #bceb36;
+          }
+        }
+      }
+    }
+
+    .rightPane {
+      background: #15161e;
+
+      .chatHeader {
+        background: #1b1c26;
+        border-color: #282a39;
+
+        h3 {
+          color: #f4f5f8;
+        }
+
+        span {
+          color: #9ba1b0;
+        }
+      }
+
+      .messagesList {
+        background: #15161e;
+        scrollbar-width: thin;
+        scrollbar-color: #383b50 transparent;
+
+        &::-webkit-scrollbar-track {
+          background: transparent !important;
+        }
+        &::-webkit-scrollbar-thumb {
+          background: #383b50;
+
+          &:hover {
+            background: #4f536e;
+          }
+        }
+
+        .msgItem {
+          .msgSender {
+            color: #9ba1b0;
+          }
+
+          &.fromCustomer {
+            .msgBubble {
+              background: #1b1c26;
+              color: #f4f5f8;
+              border-color: #282a39;
+            }
+          }
+
+          &.fromStaff {
+            .msgBubble {
+              background: #232535;
+              color: #f4f5f8;
+              border: 1px solid #3d425b;
+            }
+          }
+
+          .msgTime {
+            color: #64748b;
+          }
+        }
+      }
+
+      .chatFooter {
+        background: #1b1c26;
+        border-color: #282a39;
+
+        textarea {
+          background: #15161e;
+          border-color: #282a39;
+          color: #f4f5f8;
+
+          &::placeholder {
+            color: #64748b;
+          }
+
+          &:focus {
+            background: #15161e;
+            border-color: #d3fb52;
+            box-shadow: 0 0 0 2px rgba(211, 251, 82, 0.2);
+          }
+        }
+
+        .sendBtn {
+          background: #d3fb52;
+          color: #14151c;
+
+          &:hover:not(:disabled) {
+            background: #bceb36;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,747 @@
+@import '../../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(19, 21, 23, 0.6); // Màu nền tối sang trọng hơn
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalContent {
+  background: $color-pure-white;
+  border-radius: 20px;
+  width: 95%;
+  max-width: 1100px;
+  /* Layout ngang rộng 1100px */
+  height: 85vh;
+  /* Chiếm 85% chiều cao màn hình */
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+  overflow: hidden;
+}
+
+/* --- HEADER --- */
+.modalHeader {
+  padding: 20px 32px;
+  border-bottom: 1px solid $color-mist;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: $color-pure-white;
+  z-index: 10;
+
+  .headerTitle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: $color-ink-black;
+      letter-spacing: -0.5px;
+    }
+
+    .appId {
+      font-size: 13px;
+      color: $color-stone;
+      font-family: monospace;
+      background: $color-porcelain;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+  }
+
+  .closeBtn {
+    background: $color-porcelain;
+    border: none;
+    cursor: pointer;
+    color: $color-stone;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #e5e7eb;
+      color: $color-signal-red;
+    }
+  }
+}
+
+/* --- BODY CHIA 2 CỘT --- */
+.modalBody {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  /* Cấm cuộn dọc tổng thể, từng cột sẽ tự cuộn riêng */
+}
+
+/* CỘT TRÁI: CUỘN ĐƯỢC */
+.leftColumn {
+  flex: 6;
+  /* Chiếm 60% */
+  padding: 32px;
+  overflow-y: auto;
+  background-color: $color-pure-white;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+}
+
+/* CỘT PHẢI: FORM CỐ ĐỊNH */
+.rightColumn {
+  flex: 4;
+  /* Chiếm 40% */
+  background-color: $color-porcelain;
+  border-left: 1px solid $color-mist;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; // Dự phòng nếu form quá dài trên màn nhỏ
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+}
+
+/* --- DESIGN CỘT TRÁI (INFO) --- */
+.infoGroup {
+  margin-bottom: 32px;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-ink-black;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $color-mist;
+  }
+
+  .grid2Col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fafafa;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+
+  .label {
+    font-size: 12px;
+    color: $color-stone;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .value {
+    font-size: 14px;
+    color: $color-ink-black;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .highlightValue {
+    font-size: 16px;
+    color: #059669;
+    font-weight: 700;
+  }
+
+  &.fullWidth {
+    grid-column: span 2;
+  }
+}
+
+/* Status Badge */
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #475569;
+  width: fit-content;
+
+  &.appraising {
+    background: #fef08a;
+    color: #b45309;
+  }
+
+  &.pending {
+    background: #e0e7ff;
+    color: #1d4ed8;
+  }
+}
+
+.imageSection {
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    border-bottom: 1px solid $color-mist;
+    padding-bottom: 12px;
+  }
+
+  .imageBox {
+    background: #fafafa;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 8px;
+      cursor: zoom-in;
+      object-fit: contain;
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    .emptyImage {
+      padding: 40px 0;
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 14px;
+    }
+  }
+}
+
+/* --- DESIGN CỘT PHẢI (FORM) --- */
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: $color-pure-white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid $color-mist;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: 8px;
+
+  h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: $color-ink-black;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $color-stone;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .labelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  label {
+    font-size: 13px;
+    color: $color-ink-black;
+    font-weight: 600;
+  }
+
+  .quickActionGroup {
+    display: flex;
+    gap: 12px;
+  }
+
+  .quickAddBtn {
+    background: none;
+    border: none;
+    color: #059669;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+
+    &:hover {
+      color: #047857;
+      text-decoration: underline;
+    }
+  }
+
+  .copyBtn {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+
+    &:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: $color-ink-black;
+      background: $color-pure-white;
+      box-shadow: 0 0 0 3px rgba(19, 21, 23, 0.1);
+    }
+  }
+
+  input {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+  }
+}
+
+.actionSection {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px dashed $color-mist;
+
+  .cancelBtn {
+    flex: 1;
+  }
+
+  .submitBtn {
+    flex: 2;
+    background-color: $color-ink-black;
+    color: $color-pure-white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* OVERLAY ẢNH ZOOM */
+.imageZoomOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 100000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-out;
+
+  img {
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+  }
+}
+
+/* SUBMODAL CONFIRMATION DIALOG */
+.subModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.subDialogContent {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.subDialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+.subDialogBody {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.summaryCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+
+  .sLabel {
+    color: #64748b;
+  }
+  .sValue {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .sHighlight {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+}
+
+.warningBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #92400e;
+  font-size: 0.82rem;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #d97706;
+  }
+}
+
+.subDialogFooter {
+  padding: 16px 24px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dialogCancelBtn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+
+  &:hover {
+    background: #f1f5f9;
+  }
+}
+
+.dialogSubmitBtn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background: #1e293b;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .modalContent {
+    background-color: #15161e;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    border: 1px solid #282a39;
+  }
+
+  .modalHeader {
+    background-color: #14151c;
+    border-color: #282a39;
+
+    .headerTitle {
+      h2 {
+        color: #f4f5f8;
+      }
+      .appId {
+        background: #282a39;
+        color: #9ba1b0;
+      }
+    }
+  }
+
+  .leftColumn {
+    background-color: #15161e;
+
+    &::-webkit-scrollbar-thumb {
+      background: #393c50;
+    }
+  }
+
+  .rightColumn {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    &::-webkit-scrollbar-thumb {
+      background: #393c50;
+    }
+  }
+
+  .infoGroup {
+    h3 {
+      color: #f4f5f8;
+      border-color: #282a39;
+    }
+  }
+
+  .infoBlock {
+    background: #1b1c26;
+    border: 1px solid #282a39;
+
+    .label {
+      color: #9ba1b0;
+    }
+
+    .value {
+      color: #f4f5f8;
+    }
+  }
+
+  .formHeader {
+    h3 {
+      color: #f4f5f8;
+    }
+    p {
+      color: #9ba1b0;
+    }
+  }
+
+  .inputGroup {
+    label {
+      color: #f4f5f8;
+    }
+
+    select,
+    input,
+    textarea {
+      background-color: #15161e;
+      border-color: #282a39;
+      color: #f4f5f8;
+
+      &:focus {
+        border-color: #d3fb52;
+      }
+    }
+
+    .quickAddBtn {
+      background: #282a39;
+      color: #d3fb52;
+      border-color: #393c50;
+
+      &:hover {
+        background: #393c50;
+      }
+    }
+  }
+
+  .subDialogContent {
+    background: #15161e;
+    border-color: #282a39;
+  }
+
+  .subDialogHeader {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    h3 {
+      color: #f4f5f8;
+    }
+  }
+
+  .subDialogBody {
+    background: #15161e;
+  }
+
+  .summaryCard {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    .summaryRow {
+      .sLabel {
+        color: #9ba1b0;
+      }
+      .sValue {
+        color: #f4f5f8;
+      }
+      .sHighlight {
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .subDialogFooter {
+    background: #1b1c26;
+    border-color: #282a39;
+  }
+
+  .dialogCancelBtn {
+    background: #15161e;
+    border-color: #282a39;
+    color: #f4f5f8;
+
+    &:hover {
+      background: #282a39;
+    }
+  }
+
+  .dialogSubmitBtn {
+    background: #d3fb52;
+    color: #14151c;
+
+    &:hover:not(:disabled) {
+      background: #bceb36;
+    }
+  }
+}

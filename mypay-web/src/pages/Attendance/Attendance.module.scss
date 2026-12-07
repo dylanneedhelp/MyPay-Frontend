@@ -1,0 +1,541 @@
+@import '../../styles/variables';
+
+/* ==========================================================================
+   ATTENDANCE & TIMEKEEPING - HANDSHAKE DESIGN SYSTEM
+   ========================================================================== */
+
+.attendancePage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: #14151c;
+}
+
+/* 1. HERO PUNCH WIDGET */
+.punchWidgetCard {
+  background: #052326;
+  border-radius: 24px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.widgetLeft {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  .clockIconWrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(211, 251, 82, 0.15);
+    color: #d3fb52;
+    border: 1px solid rgba(211, 251, 82, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timeMeta {
+    .digitalClock {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #d3fb52;
+      line-height: 1.1;
+    }
+
+    .dateMeta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: capitalize;
+      margin-top: 2px;
+    }
+  }
+}
+
+.widgetCenter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .statusLabel {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .statusBadgeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    .pillActive {
+      background: rgba(211, 251, 82, 0.15);
+      border: 1px solid rgba(211, 251, 82, 0.3);
+      color: #d3fb52;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pillMuted {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+    }
+  }
+}
+
+.widgetRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .refreshBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #d3fb52;
+      color: #d3fb52;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinning {
+      animation: spin 0.8s linear infinite;
+    }
+  }
+}
+
+/* 2. KPI METRICS (4 CARDS) */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.kpiCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 22px 24px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+
+  .kpiHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .icon {
+      color: #14151c;
+    }
+  }
+
+  .valueRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 6px 0;
+
+    .sparklineWrapper {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
+  .kpiValue {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #14151c;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .kpiSub {
+    font-size: 12.5px;
+    color: #666666;
+    line-height: 1.4;
+  }
+
+  /* HERO METRIC (Standardized card styling) */
+  &.heroKpiCard {
+    border: 1px solid #e5e5e5;
+  }
+}
+
+/* 3. CONTROLS & MAIN CARD */
+.mainCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+  box-shadow: none;
+}
+
+.cardToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.tabPills {
+  display: inline-flex;
+  background: #f4f4f5;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid #e5e5e5;
+
+  .tabBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    color: #666666;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: #14151c;
+    }
+
+    &.tabActive {
+      background: #d3fb52;
+      color: #000000;
+      font-weight: 700;
+      border: 1px solid #14151c;
+    }
+  }
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .selectWrapper select {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    color: #14151c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+
+    &:focus {
+      border-color: #14151c;
+    }
+  }
+
+  .searchBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 24px;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+
+    &:focus-within {
+      border-color: #14151c;
+    }
+
+    .searchIcon {
+      color: #666666;
+    }
+
+    input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      color: #14151c;
+      width: 180px;
+
+      &::placeholder {
+        color: #999999;
+      }
+    }
+  }
+}
+
+/* 4. TABLES */
+.tableResponsive {
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 14px;
+    font-size: 13px;
+    color: #14151c;
+    border-bottom: 1px solid #f4f4f5;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #fafafa;
+  }
+
+  .fw600 {
+    font-weight: 600;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    color: #14151c;
+  }
+
+  .userCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .avatarImg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #e5e5e5;
+    }
+
+    .avatarFallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      color: #14151c;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5e5e5;
+    }
+
+    .userName {
+      font-weight: 600;
+      color: #14151c;
+    }
+  }
+
+  .roleBadge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background: #f4f4f5;
+    color: #666666;
+    border: 1px solid #e5e5e5;
+  }
+
+  .lateCount {
+    color: #b91c1c;
+    font-weight: 700;
+  }
+
+  .lateDetail {
+    color: #b91c1c;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .earlyDetail {
+    color: #b45309;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .complianceCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .progressBar {
+      width: 80px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #f4f4f5;
+      overflow: hidden;
+
+      .progressFill {
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 0.3s ease;
+      }
+    }
+
+    .complianceText {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #14151c;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .statusBadge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .status_ON_TIME,
+  .status_PRESENT {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .status_LATE {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .status_EARLY_LEAVE,
+  .status_LATE_AND_EARLY {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fef3c7;
+  }
+
+  .status_ON_LEAVE {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+
+  .noteCell {
+    color: #666666;
+    font-size: 12px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .textCenter {
+    text-align: center;
+  }
+}
+
+.emptyText {
+  text-align: center;
+  padding: 40px 16px;
+  color: #666666;
+  font-size: 13.5px;
+}
+
+.skeletonBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+
+  .skeletonRow {
+    height: 44px;
+    background: #f4f4f5;
+    border-radius: 8px;
+    animation: skeletonPulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes skeletonPulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

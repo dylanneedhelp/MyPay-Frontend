@@ -1,0 +1,448 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 24px;
+}
+
+.modalContainer {
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+
+  .headerTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .icon {
+      color: #0f172a;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .badge {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+  }
+
+  .closeBtn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+  }
+}
+
+.contractScrollArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.contractPaper {
+  max-width: 720px;
+  margin: 0 auto;
+
+  .nationalHeader {
+    text-align: center;
+    margin-bottom: 24px;
+
+    .countryName {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .motto {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: #334155;
+    }
+
+    .dividerLine {
+      width: 140px;
+      height: 1.5px;
+      background: #0f172a;
+      margin: 8px auto 0;
+    }
+  }
+
+  .contractTitleBlock {
+    text-align: center;
+    margin-bottom: 28px;
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.02em;
+    }
+
+    .contractNumber {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .legalBasis {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-style: italic;
+      margin-top: 4px;
+    }
+  }
+
+  .sectionTitle {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    margin: 20px 0 10px 0;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+
+  .partiesGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+
+    .partyCard {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+
+      h4 {
+        margin: 0 0 10px 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .infoRow {
+        display: flex;
+        font-size: 0.82rem;
+        margin-bottom: 6px;
+
+        .infoLabel {
+          width: 110px;
+          color: #64748b;
+          flex-shrink: 0;
+        }
+
+        .infoValue {
+          font-weight: 600;
+          color: #1e293b;
+          word-break: break-word;
+        }
+      }
+    }
+  }
+
+  .termsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      width: 35%;
+    }
+
+    td {
+      color: #0f172a;
+      font-weight: 600;
+
+      &.highlightAmount {
+        font-size: 1.05rem;
+        color: #047857;
+        font-weight: 800;
+      }
+    }
+  }
+
+  .clauseText {
+    font-size: 0.82rem;
+    color: #475569;
+    margin-bottom: 8px;
+    text-align: justify;
+  }
+
+  .signaturesBlock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px dashed #cbd5e1;
+
+    .sigCol {
+      text-align: center;
+
+      .sigTitle {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+
+      .sigSub {
+        font-size: 0.78rem;
+        color: #64748b;
+        font-style: italic;
+        margin-bottom: 12px;
+      }
+
+      .digitalBadge {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        background: #ecfdf5;
+        border: 2px solid #059669;
+        border-radius: 12px;
+        padding: 12px 18px;
+        color: #047857;
+
+        .badgeText {
+          font-size: 0.82rem;
+          font-weight: 800;
+          letter-spacing: 0.04em;
+        }
+
+        .badgeMeta {
+          font-size: 0.72rem;
+          color: #065f46;
+        }
+      }
+
+      .sigName {
+        margin-top: 12px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+    }
+  }
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+
+  .printBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    color: #d3fb52;
+    border: 1px solid #0f172a;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+  }
+
+  .closeActionBtn {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+  }
+}
+
+/* ==========================================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST & NATURAL PAPER CONTRAST
+   ========================================================================== */
+:global([data-theme="dark"]) {
+  .modalContainer {
+    background: #15161e;
+    border-color: #282a39;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .modalHeader {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    .headerTitle {
+      .icon {
+        color: #d3fb52;
+      }
+      h3 {
+        color: #f4f5f8;
+      }
+    }
+
+    .closeBtn {
+      color: #9ba1b0;
+      &:hover {
+        background: #282a39;
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .contractScrollArea {
+    background: #0b0c10;
+  }
+
+  .contractPaper {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 32px 36px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .modalFooter {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    .closeActionBtn {
+      background: #282a39;
+      color: #f4f5f8;
+      border-color: #393c50;
+
+      &:hover {
+        background: #393c50;
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   PRINT MEDIA STYLES - CHUẨN IN VÀ XUẤT PDF
+   ========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .modalOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+
+  .modalContainer {
+    box-shadow: none;
+    border: none;
+    max-width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .modalHeader, .modalFooter {
+    display: none !important;
+  }
+
+  .contractScrollArea {
+    overflow: visible;
+    padding: 20px 40px;
+  }
+
+  .contractPaper, .contractPaper * {
+    visibility: visible;
+  }
+
+  .contractPaper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

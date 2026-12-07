@@ -1,0 +1,633 @@
+@import '../../styles/variables';
+
+/* ==========================================================================
+   PAYROLL & SALARY MANAGEMENT - HANDSHAKE DESIGN SYSTEM
+   ========================================================================== */
+
+.payrollPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: #14151c;
+}
+
+/* 1. FINANCIAL KPI CARDS */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.kpiCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 22px 24px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+
+  .kpiHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .icon {
+      color: #14151c;
+    }
+  }
+
+  .valueRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 6px 0;
+
+    .sparklineWrapper {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
+  .kpiValue {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #14151c;
+    white-space: nowrap;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .kpiSub {
+    font-size: 12.5px;
+    color: #666666;
+    line-height: 1.4;
+  }
+
+  /* HERO METRIC (Standardized card styling) */
+  &.heroKpiCard {
+    border: 1px solid #e5e5e5;
+  }
+}
+
+/* 2. MAIN CARD & TOOLBAR */
+.mainCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+  box-shadow: none;
+}
+
+.cardToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.periodSelectors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  .selectWrapper select {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    color: #14151c;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+
+    &:focus {
+      border-color: #14151c;
+    }
+  }
+
+  .searchBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 24px;
+
+    &:focus-within {
+      border-color: #14151c;
+    }
+
+    .searchIcon {
+      color: #666666;
+    }
+
+    input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      color: #14151c;
+      width: 180px;
+
+      &::placeholder {
+        color: #999999;
+      }
+    }
+  }
+}
+
+.toolbarActions,
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  .calcBtn,
+  .calculateBtn {
+    background: #d3fb52 !important;
+    color: #14151c !important;
+    border: 1px solid #14151c !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    font-size: 13px !important;
+
+    &:hover {
+      background: #c3eb42 !important;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed !important;
+    }
+  }
+
+  .approveAllBtn {
+    background: transparent !important;
+    color: #14151c !important;
+    border: 1px solid #14151c !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    font-size: 13px !important;
+
+    [data-theme="dark"] & {
+      color: #f4f5f8 !important;
+      border-color: #36394c !important;
+    }
+
+    &:hover {
+      background: #14151c !important;
+      color: #ffffff !important;
+
+      [data-theme="dark"] & {
+        background: #36394c !important;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed !important;
+    }
+  }
+
+  .exportBtn {
+    background: transparent !important;
+    color: #14151c !important;
+    border: 1px solid #e5e5e5 !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    font-size: 13px !important;
+
+    [data-theme="dark"] & {
+      color: #f4f5f8 !important;
+      border-color: #282a39 !important;
+    }
+
+    &:hover:not(:disabled) {
+      background: #f4f4f5 !important;
+      border-color: #14151c !important;
+
+      [data-theme="dark"] & {
+        background: #1e202b !important;
+        border-color: #36394c !important;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed !important;
+    }
+  }
+
+  .refreshBtn {
+    background: transparent !important;
+    color: #14151c !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+
+    [data-theme="dark"] & {
+      color: #f4f5f8 !important;
+      border-color: #282a39 !important;
+    }
+
+    &:hover {
+      background: #f4f4f5 !important;
+
+      [data-theme="dark"] & {
+        background: #1e202b !important;
+      }
+    }
+  }
+}
+
+/* 3. TABLE */
+.tableResponsive {
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 14px;
+    font-size: 13px;
+    color: #14151c;
+    border-bottom: 1px solid #f4f4f5;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .clickableRow {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+
+    &:hover td {
+      background-color: #fafafa;
+    }
+  }
+
+  .fw600 {
+    font-weight: 600;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    color: #14151c;
+  }
+
+  .userCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .avatarImg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #e5e5e5;
+    }
+
+    .avatarFallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      color: #14151c;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5e5e5;
+    }
+
+    .userName {
+      font-weight: 600;
+      color: #14151c;
+    }
+
+    .userRole {
+      font-size: 11px;
+      color: #666666;
+    }
+  }
+
+  .kpiTaskBadge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #f4f4f5;
+    color: #14151c;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .kpiBonusText {
+    color: #166534;
+    font-weight: 700;
+  }
+
+  .deductText {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  .netSalaryText {
+    color: #14151c;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .statusBadge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .status_PAID {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .status_APPROVED {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+
+  .status_PENDING_APPROVAL,
+  .status_PENDING {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fef3c7;
+  }
+
+  .actionBtnRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    .viewSlipBtn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+      background: #ffffff;
+      color: #14151c;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        background: #14151c;
+        color: #ffffff;
+        border-color: #14151c;
+      }
+    }
+
+    .quickPayBtn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid #14151c;
+      background: #d3fb52;
+      color: #000000;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        background: #c3eb42;
+      }
+    }
+  }
+
+  .textRight {
+    text-align: right;
+  }
+
+  .textCenter {
+    text-align: center;
+  }
+}
+
+.emptyText {
+  text-align: center;
+  padding: 40px 16px;
+  color: #666666;
+  font-size: 13.5px;
+}
+
+.skeletonBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+
+  .skeletonRow {
+    height: 44px;
+    background: #f4f4f5;
+    border-radius: 8px;
+    animation: skeletonPulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes skeletonPulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* ========================================================
+   DARK THEME OVERRIDES - HIGH CONTRAST & ACCESSIBILITY
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .tableCard {
+    background: #15161e;
+    border-color: #282a39;
+
+    .cardHeader {
+      border-bottom-color: #282a39;
+
+      .title {
+        color: #f4f5f8;
+      }
+      .subTitle {
+        color: #9ba1b0;
+      }
+    }
+
+    .customSelect,
+    .searchInput {
+      background-color: #1b1c26;
+      border-color: #282a39;
+      color: #f4f5f8;
+
+      &:focus {
+        border-color: #d3fb52;
+      }
+    }
+
+    .exportBtn,
+    .refreshBtn {
+      background: #1b1c26;
+      border-color: #282a39;
+      color: #f4f5f8;
+
+      &:hover:not(:disabled) {
+        background: #282a39;
+      }
+    }
+  }
+
+  .table {
+    thead th {
+      background: #1b1c26;
+      color: #9ba1b0;
+      border-bottom-color: #282a39;
+    }
+
+    tbody td {
+      border-bottom-color: #282a39;
+      color: #f4f5f8;
+    }
+
+    .clickableRow:hover td {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .userCell {
+      .avatarFallback {
+        background: #232535;
+        border-color: #3d425b;
+        color: #d3fb52;
+      }
+      .userName {
+        color: #f4f5f8;
+      }
+      .userRole {
+        color: #9ba1b0;
+      }
+    }
+
+    .kpiTaskBadge {
+      background: #232535;
+      color: #f4f5f8;
+      border: 1px solid #3d425b;
+    }
+
+    .kpiBonusText {
+      color: #34d399;
+    }
+
+    .deductText {
+      color: #f87171;
+    }
+
+    .netSalaryText {
+      color: #f4f5f8;
+    }
+
+    .status_PAID {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .status_APPROVED {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .status_PENDING_APPROVAL,
+    .status_PENDING {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+  }
+
+  .emptyText {
+    color: #9ba1b0;
+  }
+}
+

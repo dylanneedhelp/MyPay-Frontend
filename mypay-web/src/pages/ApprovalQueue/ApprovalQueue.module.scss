@@ -1,0 +1,174 @@
+@import '../../styles/variables';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.header {
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #14151c;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+}
+
+.tableCard {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  padding: 0;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    color: #666666;
+    background-color: #fafafa;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+  }
+
+  td {
+    color: #14151c;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  tr:hover {
+    background-color: #fafafa;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.monoText {
+  font-family: monospace;
+  font-weight: 600;
+  color: #14151c;
+}
+
+.boldText {
+  font-weight: 600;
+  color: #14151c;
+}
+
+.highlightText {
+  font-weight: 700;
+  color: #14151c;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background-color: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.actionColumn {
+  text-align: right;
+}
+
+.viewBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #14151c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #14151c;
+  }
+}
+
+.emptyState, .loadingState {
+  padding: 48px 24px;
+  text-align: center;
+  color: #666666;
+  font-size: 14px;
+}
+
+.actionGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.approveBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #14151c;
+  color: #ffffff;
+  border: 1px solid #14151c;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #000000;
+  }
+}
+
+.rejectBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #fef2f2;
+  }
+}

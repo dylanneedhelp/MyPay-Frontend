@@ -1,0 +1,707 @@
+@import 'variables';
+
+:root {
+  --bg-canvas: #fafafa;
+  --bg-card: #ffffff;
+  --bg-subtle: #f4f4f6;
+  --bg-input: #ffffff;
+  --text-main: #14151c;
+  --text-muted: #666666;
+  --border-hairline: #e5e5e5;
+  --border-subtle: #d4d4d8;
+  --accent-lime: #d3fb52;
+  --accent-glow: rgba(211, 251, 82, 0.25);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0b0c10;
+  --bg-card: #15161e;
+  --bg-subtle: #1e202b;
+  --bg-input: #1b1c26;
+  --text-main: #f4f5f8;
+  --text-muted: #9ba1b0;
+  --border-hairline: #282a39;
+  --border-subtle: #393c50;
+  --accent-lime: #d3fb52;
+  --accent-glow: rgba(211, 251, 82, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-noigrotesk;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-size: $text-body;
+  line-height: $leading-body;
+  letter-spacing: $tracking-body;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: $text-heading-lg;
+  line-height: $leading-heading-lg;
+  letter-spacing: $tracking-heading-lg;
+  font-weight: $font-weight-bold;
+}
+
+h2 {
+  font-size: $text-heading;
+  line-height: $leading-heading;
+  letter-spacing: $tracking-heading;
+  font-weight: $font-weight-bold;
+}
+
+h3 {
+  font-size: $text-heading-sm;
+  line-height: $leading-heading-sm;
+  letter-spacing: $tracking-heading-sm;
+  font-weight: $font-weight-semibold;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Global focus outline styling */
+:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #383b50;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #4f536e;
+}
+
+/* Modal Content Scrollbar Containment */
+[class*="modalContent"],
+[class*="dialogContent"] {
+  overflow: hidden;
+}
+
+[class*="modalBody"],
+[class*="receiptBody"],
+[class*="slipBody"],
+[class*="leftPane"],
+[class*="messagesList"] {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+    margin: 10px 0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+[data-theme="dark"] [class*="modalBody"],
+[data-theme="dark"] [class*="receiptBody"],
+[data-theme="dark"] [class*="slipBody"],
+[data-theme="dark"] [class*="leftPane"],
+[data-theme="dark"] [class*="messagesList"] {
+  scrollbar-width: thin;
+  scrollbar-color: #383b50 transparent;
+
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #383b50;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #4f536e;
+  }
+}
+
+
+/* Global Dark Theme Element Overrides */
+[data-theme="dark"] {
+  /* 1. Base Elements Typography Protection */
+  p, span, label, td, th, li, dt, dd, strong, b, em, small,
+  h1, h2, h3, h4, h5, h6 {
+    &:not([class*="Positive"]):not([class*="positive"]):not([class*="Green"]):not([class*="green"]):not([class*="Inflow"]):not([class*="inflow"]):not([class*="Success"]):not([class*="success"]):not([class*="Negative"]):not([class*="negative"]):not([class*="Red"]):not([class*="red"]):not([class*="Outflow"]):not([class*="outflow"]):not([class*="Danger"]):not([class*="danger"]):not([class*="Warning"]):not([class*="warning"]):not([class*="Amber"]):not([class*="amber"]):not([class*="Pending"]):not([class*="pending"]):not([class*="Lime"]):not([class*="lime"]):not([class*="Accent"]):not([class*="accent"]):not([class*="flagIcon"]):not([class*="status_"]):not([class*="lateDetail"]):not([class*="lateCount"]):not([class*="earlyDetail"]):not([class*="previewFormatted"]):not([class*="heroBadge"]):not([class*="badgeLabel"]):not([class*="saveBtn"]):not([class*="calcBtn"]):not([class*="calculateBtn"]):not([class*="viewPayslipBtn"]) {
+      color: var(--text-main);
+    }
+  }
+
+  /* Headings Always Crisp Light */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main) !important;
+  }
+
+  /* 2. All Data Values, Metrics, Titles, and Names (Replacing Dark Inks) */
+  [class*="value"]:not([class*="Positive"]):not([class*="positive"]):not([class*="Negative"]):not([class*="negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="badge"]),
+  [class*="Value"]:not([class*="Positive"]):not([class*="positive"]):not([class*="Negative"]):not([class*="negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="badge"]),
+  [class*="val"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="badge"]),
+  [class*="Val"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="badge"]),
+  [class*="title"]:not([class*="tooltip"]):not([class*="badge"]),
+  [class*="Title"]:not([class*="tooltip"]):not([class*="badge"]),
+  [class*="name"]:not([class*="badge"]):not([class*="status"]),
+  [class*="Name"]:not([class*="badge"]):not([class*="status"]),
+  [class*="amount"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="Inflow"]):not([class*="Outflow"]),
+  [class*="Amount"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]):not([class*="Inflow"]):not([class*="Outflow"]),
+  [class*="balance"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]),
+  [class*="Balance"]:not([class*="Positive"]):not([class*="Negative"]):not([class*="Red"]):not([class*="Green"]),
+  [class*="num"]:not([class*="badge"]):not([class*="Positive"]):not([class*="Negative"]),
+  [class*="Num"]:not([class*="badge"]):not([class*="Positive"]):not([class*="Negative"]),
+  [class*="count"]:not([class*="lateCount"]):not([class*="badge"]),
+  [class*="Count"]:not([class*="lateCount"]):not([class*="badge"]),
+  [class*="stat"]:not([class*="sub"]):not([class*="Sub"]):not([class*="label"]):not([class*="Label"]):not([class*="desc"]),
+  [class*="Stat"]:not([class*="sub"]):not([class*="Sub"]):not([class*="label"]):not([class*="Label"]):not([class*="desc"]),
+  [class*="metric"]:not([class*="sub"]):not([class*="label"]):not([class*="desc"]),
+  [class*="Metric"]:not([class*="sub"]):not([class*="label"]):not([class*="desc"]),
+  [class*="code"], [class*="Code"],
+  [class*="id"], [class*="Id"],
+  [class*="account"], [class*="Account"],
+  [class*="customer"]:not([class*="desc"]), [class*="Customer"]:not([class*="desc"]),
+  [class*="rate"]:not([class*="Positive"]):not([class*="Negative"]),
+  [class*="Rate"]:not([class*="Positive"]):not([class*="Negative"]),
+  [class*="percent"], [class*="Percent"],
+  [class*="fullName"],
+  [class*="userName"],
+  [class*="cellText"],
+  [class*="boldText"],
+  [class*="fw600"],
+  [class*="complianceText"],
+  [class*="recValue"],
+  [class*="mValue"],
+  [class*="sValue"],
+  [class*="cValue"] {
+    color: var(--text-main) !important;
+  }
+
+  /* 3. Muted & Secondary Text (Labels, Subtitles, Dates, Hints) */
+  small,
+  [class*="subtitle"], [class*="Subtitle"],
+  [class*="subLabel"], [class*="subTitle"],
+  [class*="kpiSub"],
+  [class*="roleDesc"],
+  [class*="helpText"], [class*="hint"],
+  [class*="desc"]:not([class*="btn"]), [class*="Desc"]:not([class*="btn"]),
+  [class*="description"],
+  [class*="label"]:not([class*="badge"]):not([class*="tag"]):not([class*="pill"]):not([class*="Positive"]):not([class*="Negative"]):not([class*="status"]),
+  [class*="Label"]:not([class*="badge"]):not([class*="tag"]):not([class*="pill"]):not([class*="Positive"]):not([class*="Negative"]):not([class*="status"]),
+  [class*="meta"]:not([class*="metaValue"]):not([class*="badge"]):not([class*="badgeMeta"]),
+  [class*="Meta"]:not([class*="metaValue"]):not([class*="badge"]):not([class*="badgeMeta"]),
+  [class*="note"]:not([class*="Positive"]):not([class*="Negative"]),
+  [class*="Note"]:not([class*="Positive"]):not([class*="Negative"]),
+  [class*="noteCell"],
+  [class*="date"]:not([class*="btn"]):not([class*="active"]),
+  [class*="Date"]:not([class*="btn"]):not([class*="active"]),
+  [class*="time"]:not([class*="digitalClock"]),
+  [class*="Time"]:not([class*="digitalClock"]),
+  [class*="emptyText"],
+  [class*="emptyQueue"],
+  [class*="mLabel"], [class*="sLabel"], [class*="cLabel"], [class*="recLabel"] {
+    color: var(--text-muted) !important;
+  }
+
+  /* 4. Cards, Containers, Panels & Sections */
+  [class*="card"]:not([class*="contractPaper"]):not([class*="slipBody"]),
+  [class*="Card"]:not([class*="contractPaper"]):not([class*="slipBody"]),
+  [class*="panel"], [class*="Panel"],
+  [class*="mainCard"],
+  [class*="kpiCard"],
+  [class*="heroCard"],
+  [class*="chartCard"],
+  [class*="queueCard"],
+  [class*="recentCard"],
+  [class*="detailCard"],
+  [class*="summaryCard"],
+  [class*="sectionCard"],
+  [class*="valuationCard"],
+  [class*="decisionCard"],
+  [class*="recipientCard"],
+  [class*="targetInfoCard"],
+  [class*="partyCard"],
+  [class*="entryCard"],
+  [class*="bankCard"],
+  [class*="bankInfoCard"],
+  [class*="doubleEntrySection"],
+  [class*="singleBalanceCard"],
+  [class*="diffItem"],
+  [class*="messageBox"],
+  [class*="tableResponsive"],
+  [class*="tableContainer"],
+  [class*="TableContainer"] {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-hairline) !important;
+    color: var(--text-main) !important;
+  }
+
+  /* 5. Toolbars, Sub-containers, Filter Bars & Controls */
+  [class*="cardToolbar"],
+  [class*="filterBar"],
+  [class*="searchBar"],
+  [class*="filterContainer"],
+  [class*="searchContainer"],
+  [class*="tabPills"],
+  [class*="periodToggle"],
+  [class*="filterGroup"],
+  [class*="subCard"] {
+    background-color: var(--bg-subtle) !important;
+    border-color: var(--border-hairline) !important;
+    color: var(--text-main) !important;
+  }
+
+  /* 6. Form Inputs, Selects, Search Boxes */
+  input,
+  select,
+  textarea,
+  [class*="searchBox"],
+  [class*="selectWrapper"] select {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-hairline) !important;
+
+    &::placeholder {
+      color: var(--text-muted) !important;
+      opacity: 0.8 !important;
+    }
+
+    &:focus, &:focus-within {
+      border-color: var(--accent-lime) !important;
+      outline: none !important;
+    }
+  }
+
+  /* 7. Tables */
+  table {
+    border-color: var(--border-hairline) !important;
+
+    thead th,
+    th {
+      background-color: var(--bg-subtle) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-hairline) !important;
+    }
+
+    tbody td,
+    td {
+      border-color: var(--border-hairline) !important;
+      color: var(--text-main) !important;
+    }
+
+    tbody tr:hover td,
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.03) !important;
+    }
+  }
+
+  /* 8. Tab Buttons, Navigation Items & Segments */
+  [class*="tabBtn"],
+  [class*="periodBtn"],
+  [class*="tabItem"] {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border-color: transparent !important;
+
+    &:hover {
+      color: var(--text-main) !important;
+    }
+
+    &[class*="tabActive"],
+    &[class*="Active"],
+    &.active {
+      background-color: var(--accent-lime) !important;
+      color: #14151c !important;
+      border-color: var(--accent-lime) !important;
+      font-weight: 700 !important;
+    }
+  }
+
+  /* 9. Dark Action Buttons (Prevents Invisible Black Buttons on Dark Canvas) */
+  button[class*="actionBtn"],
+  a[class*="actionBtn"],
+  [class*="actionBtn"]:not(div):not([class*="actionBtns"]),
+  [class*="btnDark"],
+  [class*="roleAdmin"] {
+    background-color: #232535 !important;
+    border: 1px solid #3d425b !important;
+    color: #f4f5f8 !important;
+
+    &:hover {
+      background-color: #2e3247 !important;
+      border-color: var(--accent-lime) !important;
+      color: var(--accent-lime) !important;
+    }
+  }
+
+  /* 10. Neutral Badges, Chips & Avatar Fallbacks */
+  [class*="roleBadge"]:not([class*="roleAdmin"]),
+  [class*="queueCountBadge"],
+  [class*="presetChip"],
+  [class*="pillMuted"],
+  [class*="avatarFallback"] {
+    background-color: var(--bg-subtle) !important;
+    border-color: var(--border-hairline) !important;
+    color: var(--text-muted) !important;
+  }
+
+  /* Semantic Financial & State Badges (High Contrast in Dark Mode) */
+  [class*="status_ON_TIME"],
+  [class*="status_PRESENT"],
+  [class*="badgeSuccess"] {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  }
+
+  [class*="status_LATE"],
+  [class*="badgeDanger"] {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  }
+
+  [class*="status_EARLY_LEAVE"],
+  [class*="status_LATE_AND_EARLY"],
+  [class*="badgeWarning"] {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  }
+
+  [class*="status_ON_LEAVE"],
+  [class*="badgeInfo"] {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+  }
+
+  /* 11. Modals & Dialog Containers */
+  [class*="modalOverlay"],
+  [class*="dialogOverlay"],
+  [class*="subModalOverlay"] {
+    background-color: rgba(0, 0, 0, 0.75) !important;
+  }
+
+  [class*="modal"]:not([class*="modalOverlay"]):not([class*="contractPaper"]):not([class*="slipBody"]),
+  [class*="dialog"]:not([class*="dialogOverlay"]),
+  [class*="modalContent"],
+  [class*="modalContainer"],
+  [class*="dialogContent"],
+  [class*="subDialogContent"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-hairline) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  /* 12. Skeleton Loading Rows */
+  [class*="skeletonRow"] {
+    background-color: var(--bg-subtle) !important;
+  }
+
+  /* 13. Recharts Dark Mode Styling */
+  .recharts-cartesian-grid line {
+    stroke: #282a39 !important;
+  }
+  .recharts-cartesian-axis-line,
+  .recharts-cartesian-axis-tick-line {
+    stroke: #282a39 !important;
+  }
+  .recharts-text,
+  .recharts-cartesian-axis-tick-value,
+  .recharts-cartesian-axis-tick text {
+    fill: #9ba1b0 !important;
+  }
+  .recharts-default-tooltip {
+    background-color: #15161e !important;
+    border: 1px solid #282a39 !important;
+    border-radius: 12px !important;
+    color: #f4f5f8 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+  }
+  .recharts-tooltip-label {
+    color: #f4f5f8 !important;
+    font-weight: 700 !important;
+  }
+  .recharts-tooltip-item {
+    color: #9ba1b0 !important;
+  }
+  .recharts-legend-item-text {
+    color: #f4f5f8 !important;
+  }
+
+  /* 14. Custom Chart Tooltips */
+  [class*="heroTooltip"],
+  [class*="chartTooltip"],
+  [class*="revenueTooltip"] {
+    background: #15161e !important;
+    border-color: #282a39 !important;
+    color: #f4f5f8 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+
+    * {
+      border-color: #282a39 !important;
+    }
+
+    [class*="tooltipDate"],
+    [class*="tooltipTitle"] {
+      color: #9ba1b0 !important;
+    }
+
+    [class*="tooltipValue"] {
+      color: #f4f5f8 !important;
+    }
+  }
+
+  /* 15. Strict Black Typography Protection for Voltage Lime & Bright Green Badges/Buttons/Cards */
+  [style*="#d3fb52"],
+  [style*="rgb(211, 251, 82)"],
+  [class*="heroBadgeTag"],
+  [class*="badgeLabel"],
+  [class*="tagLime"],
+  [class*="badgeLime"],
+  [class*="pillLime"],
+  [class*="activeCheck"],
+  [class*="activePill"],
+  [class*="avatarPlaceholder"],
+  [class*="addBtn"],
+  [class*="saveBtn"],
+  [class*="calcBtn"],
+  [class*="calculateBtn"],
+  [class*="viewPayslipBtn"],
+  [class*="payNowBtn"],
+  [class*="tabActive"][style*="#d3fb52"],
+  [class*="activeTab"][style*="#d3fb52"],
+  button[class*="tabActive"],
+  button[class*="activeTab"],
+  [class*="activeLang"],
+  [class*="navItem"][class*="active"],
+  [class*="navItem"][class*="parentActive"],
+  [class*="heroCard"] [class*="timeframeBadge"],
+  .btn-primary {
+    color: #14151c !important;
+
+    *,
+    span,
+    p,
+    strong,
+    b,
+    div,
+    label {
+      color: #14151c !important;
+    }
+
+    svg {
+      color: #14151c !important;
+      stroke: #14151c !important;
+    }
+  }
+
+  /* Preview Formatted Percentages & Badges in Dark Mode */
+  [class*="previewFormatted"] {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    font-weight: 700 !important;
+
+    * {
+      color: #34d399 !important;
+    }
+  }
+
+  /* 16. Universal Dark Mode Refresh Buttons (Dark Background with High-Contrast Icon/Text) */
+  [class*="refreshBtn"] {
+    background-color: #1e202b !important;
+    border-color: #282a39 !important;
+    color: #f4f5f8 !important;
+
+    &:hover:not(:disabled) {
+      background-color: #282a39 !important;
+      border-color: #d3fb52 !important;
+      color: #d3fb52 !important;
+    }
+
+    svg {
+      color: inherit !important;
+      stroke: currentColor !important;
+    }
+  }
+}
+
+/* ========================================================
+   GLOBAL PRINT MEDIA CONTROLS (UNIVERSAL CLEAN LIGHT PAPER)
+   ======================================================== */
+@media print {
+  :root,
+  html,
+  body,
+  [data-theme="dark"],
+  [data-theme="dark"] body {
+    --bg-main: #ffffff !important;
+    --bg-card: #ffffff !important;
+    --bg-subtle: #fafafa !important;
+    --text-main: #14151c !important;
+    --text-muted: #666666 !important;
+    --border-hairline: #e5e5e5 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #14151c !important;
+  }
+
+  /* Hide background app root and isolate modalOverlay exclusively for clean printing */
+  body:has([class*="modalOverlay"]) #root > *,
+  body.is-printing-voucher #root > * {
+    visibility: hidden !important;
+  }
+
+  body:has([class*="modalOverlay"]) [class*="modalOverlay"],
+  body.is-printing-voucher [class*="modalOverlay"] {
+    visibility: visible !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    z-index: 999999 !important;
+    display: block !important;
+  }
+
+  body:has([class*="modalOverlay"]) [class*="modalOverlay"] *,
+  body.is-printing-voucher [class*="modalOverlay"] * {
+    visibility: visible !important;
+  }
+
+  [class*="modalContent"],
+  [class*="modalContainer"] {
+    background: #ffffff !important;
+    color: #14151c !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Reset all text and borders inside printed containers to light print format */
+  [class*="modalContent"] *,
+  [class*="slipBody"] *,
+  [class*="receiptBody"] *,
+  [class*="contractPaper"] * {
+    color: #14151c !important;
+    border-color: #cbd5e1 !important;
+    text-shadow: none !important;
+  }
+
+  /* Cards in print - white with subtle border, no black boxes */
+  [class*="empInfoCard"],
+  [class*="columnCard"],
+  [class*="lineList"],
+  [class*="colFooter"],
+  [class*="metadataCard"],
+  [class*="bankInfoCard"],
+  [class*="auditCard"],
+  [class*="singleBalanceCard"] {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #14151c !important;
+    box-shadow: none !important;
+  }
+
+  [class*="colHeader"] {
+    background: #f1f5f9 !important;
+    color: #14151c !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  /* Net take-home card in print: clean bordered light box */
+  [class*="netTakeHomeCard"] {
+    background: #f8fafc !important;
+    border: 2px solid #14151c !important;
+    color: #14151c !important;
+
+    * {
+      color: #14151c !important;
+    }
+
+    [class*="netValue"] {
+      color: #14151c !important;
+      font-weight: 800 !important;
+    }
+  }
+
+  /* Hide navigation, sidebar, notifications, floating controls, close buttons */
+  button,
+  [class*="topActions"],
+  [class*="modalFooter"],
+  [class*="closeBtn"],
+  [class*="printBtn"],
+  [class*="copyBtn"],
+  [class*="actionBtn"],
+  aside,
+  header,
+  nav,
+  [class*="sidebar"],
+  [class*="Sidebar"],
+  [class*="headerToolbar"],
+  [class*="themeToggle"],
+  [class*="notification"],
+  [class*="Toastify"] {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

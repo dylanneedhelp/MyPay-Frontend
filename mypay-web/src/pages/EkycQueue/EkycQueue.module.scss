@@ -1,0 +1,76 @@
+@import '../../styles/variables';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.tableCard {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  padding: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  
+  th, td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    color: #666666;
+    background-color: #fafafa;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+  }
+  
+  td {
+    color: #14151c;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  tr:hover {
+    background-color: #fafafa;
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.emptyState {
+  padding: 48px 24px;
+  text-align: center;
+  color: #666666;
+  font-size: 14px;
+}
+
+.actionBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #14151c;
+  color: #ffffff;
+  border: 1px solid #14151c;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #000000;
+  }
+}

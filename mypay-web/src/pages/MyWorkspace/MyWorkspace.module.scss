@@ -1,0 +1,806 @@
+@import '../../styles/variables';
+
+/* ==========================================================================
+   MY WORKSPACE (HIỆU SUẤT & THU NHẬP) - HANDSHAKE DESIGN SYSTEM
+   ========================================================================== */
+
+.workspaceContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: #14151c;
+}
+
+/* 1. TOP HEADER & CONTROLS */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e5;
+
+  .titleArea {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .badgeLabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #000000;
+      background: #d3fb52;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #14151c;
+      width: fit-content;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #14151c;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    p {
+      font-size: 13.5px;
+      color: #666666;
+      margin: 0;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+  }
+
+  .actionControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .monthSelector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .selectInput {
+        padding: 8px 12px;
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #14151c;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+
+        &:focus {
+          border-color: #14151c;
+        }
+      }
+    }
+
+    .refreshBtn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #e5e5e5;
+      background: #ffffff;
+      color: #14151c;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        background: #f4f4f5;
+        border-color: #14151c;
+      }
+    }
+
+    .viewPayslipBtn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #d3fb52;
+      color: #000000;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid #14151c;
+      box-shadow: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover:not(:disabled) {
+        background: #c3eb42;
+      }
+    }
+  }
+}
+
+/* 2. HERO CARD - Flat Mid Abyss Surface */
+.heroCard {
+  background: #052326;
+  border-radius: 24px;
+  padding: 24px 30px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.heroLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .avatarPlaceholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #d3fb52;
+    color: #000000;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #14151c;
+  }
+
+  .heroProfileInfo {
+    .employeeName {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .employeeMeta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+
+      .metaBadge {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.08);
+        padding: 3px 10px;
+        border-radius: 9999px;
+      }
+    }
+  }
+}
+
+.heroRight {
+  flex: 1;
+  max-width: 480px;
+
+  .progressInfo {
+    margin-bottom: 8px;
+
+    .progressLabelRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 6px;
+
+      .percentageText {
+        font-weight: 800;
+        color: #d3fb52;
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .progressBarBg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      overflow: hidden;
+
+      .progressBarFill {
+        height: 100%;
+        background: #d3fb52;
+        border-radius: 9999px;
+        transition: width 0.3s ease;
+      }
+    }
+  }
+
+  .kpiNote {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.4;
+  }
+}
+
+/* 3. METRIC CARDS */
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.metricCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 22px 24px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+
+  .metricHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .metricTitle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .icon {
+      color: #14151c;
+    }
+  }
+
+  .valueRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 6px 0;
+
+    .sparklineWrapper {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
+  .metricMainValue {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #14151c;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+
+    .unitText {
+      font-size: 14px;
+      font-weight: 500;
+      color: #666666;
+    }
+  }
+
+  .metricSubText {
+    font-size: 12.5px;
+    color: #666666;
+    line-height: 1.4;
+
+    strong {
+      color: #14151c;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* HERO METRIC (Standardized card styling) */
+  &.heroMetricCard {
+    border: 1px solid #e5e5e5;
+  }
+}
+
+/* 4. WEEKLY PERFORMANCE CHART & VELOCITY */
+.chartSectionCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+  box-shadow: none;
+
+  .sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .sectionTitleBox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #14151c;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        font-size: 12.5px;
+        color: #666666;
+        margin: 0;
+      }
+    }
+
+    .chartLegends {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .legendItem {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #666666;
+
+        .legendColorTask {
+          width: 10px;
+          height: 10px;
+          border-radius: 3px;
+          background: #14151c;
+        }
+
+        .legendColorHours {
+          width: 10px;
+          height: 10px;
+          border-radius: 3px;
+          background: #d3fb52;
+          border: 1px solid #14151c;
+        }
+      }
+    }
+  }
+
+  .chartBody {
+    padding-top: 10px;
+
+    .chartGrid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 20px;
+      height: 180px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e5e5;
+
+      .chartColumn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        height: 100%;
+        justify-content: flex-end;
+
+        .barsWrapper {
+          width: 44px;
+          height: 130px;
+          background: #f4f4f5;
+          border-radius: 8px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          overflow: hidden;
+
+          .barTask {
+            width: 100%;
+            background: #14151c;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 4px;
+            transition: height 0.3s ease;
+
+            .barLabel {
+              font-size: 11px;
+              font-weight: 700;
+              color: #d3fb52;
+              font-variant-numeric: tabular-nums;
+            }
+          }
+        }
+
+        .weekLabel {
+          font-size: 12px;
+          font-weight: 600;
+          color: #666666;
+        }
+
+        .hoursMeta {
+          font-size: 11.5px;
+          color: #14151c;
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+    }
+  }
+}
+
+/* 5. INDIVIDUAL ATTENDANCE LOG TABLE */
+.tableCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+  box-shadow: none;
+
+  .tableCardHeader {
+    margin-bottom: 20px;
+
+    .tableTitleBox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #14151c;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        font-size: 12.5px;
+        color: #666666;
+        margin: 0;
+      }
+    }
+  }
+}
+
+.tableResponsive {
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.logTable {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #14151c;
+    border-bottom: 1px solid #f4f4f5;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #fafafa;
+  }
+
+  .dateCol {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .statusBadge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .status_ON_TIME,
+  .status_PRESENT {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .status_LATE {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .status_EARLY_LEAVE,
+  .status_LATE_AND_EARLY {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fef3c7;
+  }
+
+  .status_ON_LEAVE {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+
+  .noteCol {
+    color: #666666;
+    font-size: 12px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .textCenter {
+    text-align: center;
+  }
+}
+
+.emptyTable {
+  text-align: center;
+  padding: 36px 16px;
+  color: #666666;
+  font-size: 13.5px;
+}
+
+/* ========================================================
+   DARK THEME ADAPTATION (MY WORKSPACE & 4-WEEK PACING CHART)
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .workspaceContainer {
+    color: #f4f5f8;
+  }
+
+  .pageHeader {
+    border-bottom-color: #282a39;
+
+    .titleArea {
+      h1 {
+        color: #f4f5f8;
+      }
+      p {
+        color: #9ba1b0;
+      }
+    }
+
+    .actionControls {
+      .monthSelector {
+        .selectInput {
+          background: #15161e;
+          border-color: #282a39;
+          color: #f4f5f8;
+
+          &:focus {
+            border-color: #d3fb52;
+          }
+        }
+      }
+
+      .refreshBtn {
+        background: #1e202b;
+        border-color: #282a39;
+        color: #f4f5f8;
+
+        &:hover:not(:disabled) {
+          background: #282a39;
+          border-color: #d3fb52;
+          color: #d3fb52;
+        }
+      }
+
+      .personalKioskBtn {
+        background: #d3fb52;
+        color: #14151c;
+        border-color: #d3fb52;
+
+        &:hover:not(:disabled) {
+          background: #bceb36;
+        }
+      }
+    }
+  }
+
+  /* Metric cards */
+  .metricCard {
+    background: #15161e;
+    border-color: #282a39;
+
+    .metricHeader {
+      .metricTitle {
+        color: #9ba1b0;
+      }
+      .icon {
+        color: #d3fb52;
+      }
+    }
+
+    .metricMainValue {
+      color: #f4f5f8;
+
+      .unitText {
+        color: #9ba1b0;
+      }
+    }
+
+    .metricSubText {
+      color: #9ba1b0;
+
+      strong {
+        color: #f4f5f8;
+      }
+    }
+
+    &.heroMetricCard {
+      border-color: #282a39;
+    }
+  }
+
+  /* 4. WEEKLY PERFORMANCE CHART & VELOCITY */
+  .chartSectionCard {
+    background: #15161e;
+    border-color: #282a39;
+
+    .sectionHeader {
+      .sectionTitleBox {
+        color: #f4f5f8;
+
+        h3 {
+          color: #f4f5f8;
+        }
+
+        p {
+          color: #9ba1b0;
+        }
+
+        svg {
+          color: #d3fb52;
+        }
+      }
+
+      .chartLegends {
+        .legendItem {
+          color: #9ba1b0;
+
+          .legendColorTask {
+            background: #d3fb52;
+          }
+
+          .legendColorHours {
+            background: #38bdf8;
+            border-color: #0284c7;
+          }
+        }
+      }
+    }
+
+    .chartBody {
+      .chartGrid {
+        border-bottom-color: #282a39;
+
+        .chartColumn {
+          .barsWrapper {
+            background: #1e202b;
+            border: 1px solid #282a39;
+
+            .barTask {
+              background: #d3fb52;
+
+              .barLabel {
+                color: #14151c;
+                font-weight: 800;
+              }
+            }
+          }
+
+          .weekLabel {
+            color: #9ba1b0;
+          }
+
+          .hoursMeta {
+            color: #f4f5f8;
+          }
+        }
+      }
+    }
+  }
+
+  /* 5. TABLE CARD */
+  .tableCard {
+    background: #15161e;
+    border-color: #282a39;
+
+    .tableTitleBox {
+      color: #f4f5f8;
+
+      h3 {
+        color: #f4f5f8;
+      }
+
+      p {
+        color: #9ba1b0;
+      }
+
+      svg {
+        color: #d3fb52;
+      }
+    }
+  }
+
+  .logTable {
+    th {
+      background: #1e202b;
+      color: #9ba1b0;
+      border-bottom-color: #282a39;
+    }
+
+    td {
+      color: #f4f5f8;
+      border-bottom-color: #232535;
+
+      strong {
+        color: #f4f5f8;
+      }
+    }
+
+    tr:hover td {
+      background-color: #1e202b;
+    }
+
+    .noteCol {
+      color: #9ba1b0;
+    }
+  }
+
+  .emptyTable {
+    color: #9ba1b0;
+  }
+}

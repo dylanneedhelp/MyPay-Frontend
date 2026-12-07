@@ -1,0 +1,12 @@
+@import '../../styles/variables';
+
+.card {
+  background-color: var(--bg-card, #ffffff);
+  border-radius: 24px;
+  border: 1px solid var(--border-hairline, #e5e5e5);
+  padding: 24px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease;
+}

@@ -1,0 +1,201 @@
+@import '../../styles/variables';
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-canvas, #fafafa);
+  transition: background-color 0.2s ease;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 280px;
+  padding: 32px 40px;
+  min-width: 0;
+  transition: margin-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  &.collapsed {
+    margin-left: 80px;
+  }
+  
+  .header {
+    margin-bottom: 28px;
+
+    .headerRow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .titleArea {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .title {
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--text-main, #14151c);
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted, #666666);
+      margin-top: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Quick Controls on top right */
+    .quickControls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-hairline, #e5e5e5);
+      border-radius: 9999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      flex-wrap: wrap;
+    }
+
+    /* Language Switcher Segmented */
+    .langSegmented {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle, #f4f4f6);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 2px;
+
+      .langBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        .langText {
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          color: var(--text-muted, #666666);
+        }
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.05);
+
+          .langText {
+            color: var(--text-main, #14151c);
+          }
+
+          [data-theme="dark"] & {
+            background: rgba(255, 255, 255, 0.08);
+
+            .langText {
+              color: #f4f5f8;
+            }
+          }
+        }
+
+        &.activeLang {
+          background: var(--bg-card, #ffffff);
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+          .langText {
+            color: var(--text-main, #14151c);
+          }
+
+          :global([data-theme="dark"]) & {
+            background: #d3fb52 !important;
+            color: #14151c !important;
+
+            *,
+            .langText,
+            span {
+              color: #14151c !important;
+            }
+          }
+        }
+      }
+    }
+
+    /* Theme Toggle Button */
+    .themeToggleBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main, #14151c);
+      background: var(--bg-subtle, #f4f4f6);
+      transition: all 0.2s ease;
+
+      .sunIcon {
+        color: #f59e0b;
+      }
+
+      .moonIcon {
+        color: #818cf8;
+      }
+
+      &:hover {
+        background: #e4e4e7;
+
+        [data-theme="dark"] & {
+          background: #2a2c3d;
+        }
+      }
+
+      &.darkActive {
+        background: #1e202b;
+        color: #f4f5f8;
+        border: 1px solid #36394c;
+      }
+    }
+
+    /* User Role Badge */
+    .userRoleBadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(211, 251, 82, 0.18);
+      border: 1px solid rgba(211, 251, 82, 0.5);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #14151c;
+      letter-spacing: 0.02em;
+
+      [data-theme="dark"] & {
+        background: rgba(211, 251, 82, 0.12);
+        color: #d3fb52;
+        border-color: rgba(211, 251, 82, 0.3);
+      }
+
+      .roleIcon {
+        color: #14151c;
+
+        [data-theme="dark"] & {
+          color: #d3fb52;
+        }
+      }
+    }
+  }
+
+  .content {
+    width: 100%;
+    min-width: 0;
+  }
+}

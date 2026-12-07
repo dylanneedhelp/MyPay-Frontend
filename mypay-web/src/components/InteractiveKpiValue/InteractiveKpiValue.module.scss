@@ -1,0 +1,99 @@
+@import '../../styles/variables';
+
+.kpiValueWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+}
+
+.kpiValue {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  color: inherit;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  outline: none;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #14151c;
+    border-radius: 4px;
+  }
+}
+
+/* Modal Popover xuất hiện khi hover / click */
+.detailPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+  min-width: 190px;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-main, #14151c);
+  border: 1px solid var(--border-subtle, #14151c);
+  border-radius: 12px;
+  padding: 9px 13px;
+  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.25), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+  animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+
+  &.popoverPinned {
+    border: 2px solid var(--text-main, #14151c);
+    box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.35);
+  }
+
+  .popoverHeader {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+
+    .popoverDot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d3fb52;
+      border: 1px solid var(--border-subtle, #14151c);
+    }
+
+    .popoverTitle {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted, #666666);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  .popoverValue {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main, #14151c);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+@keyframes popoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

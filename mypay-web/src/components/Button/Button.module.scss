@@ -1,0 +1,96 @@
+@import '../../styles/variables';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-noigrotesk;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  padding: 10px 18px;
+  border-radius: $radius-buttons;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  /* Primary Button - Dark Carbon */
+  &.primary {
+    background-color: $color-carbon-ink;
+    color: $color-pure-white;
+    border-color: $color-carbon-ink;
+
+    &:hover:not(:disabled) {
+      background-color: $color-true-black;
+      border-color: $color-true-black;
+      box-shadow: 0 4px 12px rgba(20, 21, 28, 0.15);
+    }
+  }
+
+  /* Secondary Button - Hairline outline */
+  &.secondary {
+    background-color: $color-pure-white;
+    border: 1px solid $color-hairline;
+    color: $color-carbon-ink;
+
+    &:hover:not(:disabled) {
+      background-color: #f7f7f8;
+      border-color: #d1d5db;
+    }
+  }
+
+  /* Ghost Button - Monochromatic outline */
+  &.ghost {
+    background-color: transparent;
+    border: 1px solid $color-carbon-ink;
+    color: $color-carbon-ink;
+
+    &:hover:not(:disabled) {
+      background-color: #f4f4f5;
+    }
+  }
+
+  /* Voltage Accent Button - Signature Handshake Lime (#d3fb52) */
+  &.voltage,
+  &.lime {
+    background-color: $color-voltage-lime;
+    color: $color-true-black;
+    border-color: $color-voltage-lime;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.95);
+      box-shadow: 0 4px 14px rgba(211, 251, 82, 0.4);
+    }
+  }
+
+  /* Dark variant */
+  &.dark {
+    background-color: $color-mid-abyss;
+    color: $color-pure-white;
+    border-color: $color-mid-abyss;
+
+    &:hover:not(:disabled) {
+      background-color: $color-carbon-ink;
+    }
+  }
+
+  /* Danger variant */
+  &.danger {
+    background-color: $color-crimson-red;
+    color: $color-pure-white;
+    border-color: $color-crimson-red;
+
+    &:hover:not(:disabled) {
+      background-color: #dc2626;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+  }
+}

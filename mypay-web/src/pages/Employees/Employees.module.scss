@@ -1,0 +1,395 @@
+@import '../../styles/variables';
+
+.employeesPage {
+  padding: 0;
+  width: 100%;
+
+  .tableCard {
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+
+      .searchBox {
+        position: relative;
+        width: 320px;
+
+        .searchIcon {
+          position: absolute;
+          left: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #666666;
+        }
+
+        .searchInput {
+          width: 100%;
+          padding: 10px 14px 10px 42px;
+          border: 1px solid #e5e5e5;
+          border-radius: 24px;
+          font-size: 13.5px;
+          color: #14151c;
+          outline: none;
+          background: #ffffff;
+          transition: border-color 0.2s;
+
+          &::placeholder {
+            color: #9ca3af;
+          }
+
+          &:focus {
+            border-color: #14151c;
+          }
+        }
+      }
+
+      .headerActions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .refreshBtn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border: 1px solid #e5e5e5;
+        background: #ffffff;
+        color: #14151c;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #f8fafc;
+          border-color: #14151c;
+        }
+
+        .spinning {
+          animation: spin 1s linear infinite;
+        }
+      }
+
+      .addBtn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #14151c;
+        color: #ffffff;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        border: 1px solid #14151c;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: #000000;
+        }
+      }
+    }
+
+    .tableResponsive {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th {
+        text-align: left;
+        padding: 14px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #666666;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 16px;
+        font-size: 13.5px;
+        color: #14151c;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+      }
+
+      .clickableRow {
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+          background-color: #fafafa;
+        }
+      }
+
+      .fw500 {
+        font-weight: 600;
+        color: #14151c;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+
+        &.roleADMIN {
+          background-color: #14151c;
+          color: #d3fb52;
+          border: 1px solid #14151c;
+        }
+
+        &.roleAPPRAISER {
+          background-color: #f0fdf4;
+          color: #166534;
+          border: 1px solid #bbf7d0;
+        }
+
+        &.roleAPPROVER {
+          background-color: #eff6ff;
+          color: #1e40af;
+          border: 1px solid #bfdbfe;
+        }
+
+        &.roleACCOUNTANT {
+          background-color: #faf5ff;
+          color: #6b21a8;
+          border: 1px solid #e9d5ff;
+        }
+
+        &.statusACTIVE {
+          background-color: #f0fdf4;
+          color: #166534;
+          border: 1px solid #bbf7d0;
+        }
+
+        &.statusINACTIVE {
+          background-color: #f4f4f5;
+          color: #666666;
+          border: 1px solid #e5e5e5;
+        }
+      }
+
+      .iconBtn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #666666;
+        padding: 6px;
+        border-radius: 6px;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: #f1f5f9;
+          color: #14151c;
+        }
+      }
+    }
+
+    .emptyState {
+      text-align: center;
+      padding: 48px;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    .skeletonContainer {
+      padding: 16px;
+
+      .skeletonRow {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid #f0f0f0;
+
+        .skeletonCell {
+          height: 22px;
+          background-color: #f1f5f9;
+          border-radius: 6px;
+          flex: 1;
+          animation: pulse 1.5s infinite;
+
+          &:first-child {
+            flex: 0.5;
+          }
+
+          &:nth-child(2) {
+            flex: 1.5;
+          }
+        }
+      }
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #14151c;
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+/* ========================================================
+   DARK THEME OVERRIDES - HIGH CONTRAST & ACCESSIBILITY
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .tableCard {
+    background: #15161e;
+    border-color: #282a39;
+
+    .cardHeader {
+      border-bottom-color: #282a39;
+
+      .searchBox {
+        background: #1b1c26;
+        border-color: #282a39;
+
+        .searchInput {
+          color: #f4f5f8;
+          &::placeholder {
+            color: #9ba1b0;
+          }
+        }
+      }
+
+      .filterSelect {
+        background: #1b1c26;
+        border-color: #282a39;
+        color: #f4f5f8;
+
+        &:focus {
+          border-color: #d3fb52;
+        }
+      }
+
+      .refreshBtn {
+        background: #1b1c26;
+        border-color: #282a39;
+        color: #f4f5f8;
+
+        &:hover {
+          background: #282a39;
+        }
+      }
+
+      .addBtn {
+        background-color: #d3fb52 !important;
+        color: #14151c !important;
+        border-color: #d3fb52 !important;
+        font-weight: 700 !important;
+
+        *, span, svg {
+          color: #14151c !important;
+          stroke: #14151c !important;
+          font-weight: 700 !important;
+        }
+
+        &:hover {
+          background-color: #c3eb42 !important;
+          border-color: #c3eb42 !important;
+        }
+      }
+    }
+
+    .tableResponsive {
+      .table {
+        thead tr th {
+          background: #1b1c26;
+          color: #9ba1b0;
+          border-bottom-color: #282a39;
+        }
+
+        tbody tr {
+          border-bottom-color: #282a39;
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+          }
+
+          td {
+            color: #f4f5f8;
+          }
+        }
+
+        .fw500 {
+          color: #f4f5f8;
+        }
+
+        .badge {
+          &.roleADMIN {
+            background-color: #232535;
+            color: #d3fb52;
+            border-color: #3d425b;
+          }
+
+          &.roleAPPRAISER {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.35);
+          }
+
+          &.roleAPPROVER {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.35);
+          }
+
+          &.roleACCOUNTANT {
+            background-color: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border-color: rgba(168, 85, 247, 0.35);
+          }
+
+          &.statusACTIVE {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.35);
+          }
+
+          &.statusINACTIVE {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #9ba1b0;
+            border-color: rgba(255, 255, 255, 0.15);
+          }
+        }
+      }
+    }
+
+    .emptyState {
+      color: #9ba1b0;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+web-build/
+.expo/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# AI / Editor local folders
+.claude/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+
+# Local notes and AI docs
+AGENTS.md
+CLAUDE.md
+SYSTEM_TEST_REPORT.md

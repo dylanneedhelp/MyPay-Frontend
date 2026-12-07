@@ -1,0 +1,1134 @@
+.settingsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  animation: fadeIn 0.2s ease-out;
+}
+
+// 1. Header
+.settingsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 20px 24px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+  :global([data-theme="dark"]) & {
+    background-color: #15161e !important;
+    border-color: #282a39 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #14151c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pendingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  font-size: 12px;
+  font-weight: 600;
+  animation: pulseWarning 2s infinite;
+}
+
+.syncedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.headerDescription {
+  font-size: 13px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.lastUpdatedText {
+  color: #888888;
+  font-style: italic;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.resetBtn {
+  border-radius: 8px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.saveBtn {
+  border-radius: 8px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #d3fb52 !important;
+  color: #14151c !important;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #bceb36 !important;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// 2. Navigation Tabs
+.tabsContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #e5e5e5;
+    border-radius: 4px;
+  }
+}
+
+.tabItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  color: #666666;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #fafafa;
+    color: #14151c;
+    border-color: #d1d5db;
+  }
+
+  &.activeTab {
+    background-color: #14151c;
+    color: #ffffff;
+    border-color: #14151c;
+
+    .tabIcon {
+      color: #d3fb52;
+    }
+  }
+}
+
+.tabIcon {
+  color: #888888;
+  transition: color 0.2s;
+}
+
+.tabModifiedBadge {
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 3. Grid & Cards
+.settingsGrid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.configCard {
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cardIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(211, 251, 82, 0.25);
+  color: #14151c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #14151c;
+  margin: 0 0 4px;
+}
+
+.cardSubtitle {
+  font-size: 13px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modifiedDot {
+  font-size: 11px;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.previewFormatted {
+  font-size: 13px;
+  font-weight: 700;
+  color: #047857;
+  background-color: #ecfdf5;
+  padding: 2px 8px;
+  border-radius: 6px;
+
+  :global([data-theme="dark"]) & {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  }
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.textInput {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #14151c;
+  background-color: #fafafa;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    background-color: #ffffff;
+    border-color: #14151c;
+    box-shadow: 0 0 0 2px rgba(20, 21, 28, 0.08);
+  }
+}
+
+.fieldHint {
+  font-size: 12px;
+  color: #888888;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.depositIcon {
+  color: #10b981;
+}
+
+.withdrawIcon {
+  color: #ef4444;
+}
+
+.shieldIcon {
+  color: #6366f1;
+}
+
+.tier1Icon {
+  color: #8b5cf6;
+}
+
+.tier2Icon {
+  color: #eab308;
+}
+
+.tier3Icon {
+  color: #94a3b8;
+}
+
+.penaltyIcon {
+  color: #ef4444;
+}
+
+.alertIcon {
+  color: #f59e0b;
+}
+
+// 4. Side Info Card
+.infoCard {
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  background-color: #fafafa;
+}
+
+.infoHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #14151c;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
+
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+.infoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoItem {
+  font-size: 13px;
+  line-height: 1.5;
+
+  strong {
+    display: block;
+    color: #1e293b;
+    margin-bottom: 2px;
+  }
+
+  p {
+    color: #666666;
+    margin: 0;
+  }
+}
+
+// 5. Maintenance Section
+.maintenanceSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #14151c;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toggleCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  transition: all 0.2s;
+
+  &.toggleActiveDanger {
+    border-color: #fca5a5;
+    background-color: #fff1f2;
+  }
+
+  &.toggleActiveWarning {
+    border-color: #fde68a;
+    background-color: #fffbeb;
+  }
+}
+
+.toggleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  p {
+    font-size: 12px;
+    color: #666666;
+    margin: 0;
+  }
+}
+
+.toggleTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #14151c;
+}
+
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+
+  &.activeOff {
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    &:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+  }
+
+  &.activeOn {
+    background-color: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+  }
+}
+
+// 6. Audit Trail Card & Table
+.auditLogCard {
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auditToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: #94a3b8;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #fafafa;
+  font-size: 13px;
+  color: #14151c;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    background-color: #ffffff;
+    border-color: #14151c;
+  }
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selectFilter {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #fafafa;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14151c;
+  outline: none;
+  cursor: pointer;
+
+  &:focus {
+    border-color: #14151c;
+  }
+}
+
+.refreshBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+.tableResponsive {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+.auditTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+
+  th {
+    background-color: #fafafa;
+    color: #64748b;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background-color: #f8fafc;
+  }
+}
+
+.timeCell {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.actorCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actorName {
+  font-weight: 700;
+  color: #14151c;
+}
+
+.roleTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: #14151c;
+  color: #ffffff;
+}
+
+.actionBadge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.actionUpdate {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.actionLock {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.actionUnlock {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.actionInit {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.actionDefault {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.targetCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.targetKey {
+  font-weight: 600;
+  color: #0f172a;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.targetEntity {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.diffCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.oldVal {
+  color: #ef4444;
+  text-decoration: line-through;
+  background-color: #fee2e2;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.diffArrow {
+  color: #94a3b8;
+}
+
+.newVal {
+  color: #047857;
+  font-weight: 700;
+  background-color: #d1fae5;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.reasonCell {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #475569;
+}
+
+.ipCell {
+  color: #94a3b8;
+  font-size: 12px;
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: #94a3b8;
+}
+
+.emptyIcon {
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+
+.loadingWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #64748b;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #14151c;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+.paginationFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+
+.pageInfo {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.pageActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #14151c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseWarning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+:global([data-theme="dark"]) {
+  .settingsHeader {
+    background-color: #15161e !important;
+    border-color: #282a39 !important;
+
+    .headerDescription {
+      color: #9ba1b0 !important;
+    }
+
+    .roleBadge {
+      background-color: #1e202b !important;
+      color: #d3fb52 !important;
+      border: 1px solid rgba(211, 251, 82, 0.3) !important;
+    }
+
+    .syncedBadge {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      color: #34d399 !important;
+      border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    }
+
+    .pendingBadge {
+      background-color: rgba(245, 158, 11, 0.15) !important;
+      color: #fbbf24 !important;
+      border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    }
+
+    .lastUpdatedText {
+      color: #6b7280 !important;
+    }
+
+    .resetBtn {
+      background-color: #1e202b !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: #f4f5f8 !important;
+
+      &:hover {
+        border-color: rgba(255, 255, 255, 0.45) !important;
+      }
+    }
+  }
+
+  .tabItem {
+    background-color: #15161e !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #9ba1b0 !important;
+
+    &:hover {
+      background-color: #1e202b !important;
+      color: #f4f5f8 !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+    }
+
+    &.activeTab {
+      background-color: #d3fb52 !important;
+      color: #14151c !important;
+      border-color: #d3fb52 !important;
+
+      .tabIcon {
+        color: #14151c !important;
+      }
+    }
+  }
+
+  .configCard {
+    background-color: #15161e !important;
+    border-color: #282a39 !important;
+
+    .cardHeader {
+      border-bottom-color: #282a39 !important;
+    }
+
+    .cardIconBox {
+      background-color: rgba(211, 251, 82, 0.15) !important;
+      color: #d3fb52 !important;
+    }
+
+    .cardTitle {
+      color: #f4f5f8 !important;
+    }
+
+    .cardSubtitle {
+      color: #9ba1b0 !important;
+    }
+
+    .fieldLabel {
+      color: #e2e8f0 !important;
+    }
+
+    .fieldHint {
+      color: #9ba1b0 !important;
+    }
+
+    .textInput {
+      background-color: #0d0e12 !important;
+      border-color: #282a39 !important;
+      color: #f4f5f8 !important;
+
+      &:focus {
+        background-color: #15161e !important;
+        border-color: #d3fb52 !important;
+        box-shadow: 0 0 0 2px rgba(211, 251, 82, 0.15) !important;
+      }
+    }
+  }
+
+  .infoCard {
+    background-color: #15161e !important;
+    border-color: #282a39 !important;
+
+    .infoHeader {
+      color: #f4f5f8 !important;
+      border-bottom-color: #282a39 !important;
+    }
+
+    .infoItem {
+      strong {
+        color: #e2e8f0 !important;
+      }
+
+      p {
+        color: #9ba1b0 !important;
+      }
+    }
+  }
+
+  .maintenanceSection {
+    border-top-color: #282a39 !important;
+
+    .sectionTitle {
+      color: #9ba1b0 !important;
+    }
+
+    .toggleCard {
+      background-color: #15161e !important;
+      border-color: #282a39 !important;
+
+      .toggleTitleRow {
+        color: #f4f5f8 !important;
+      }
+
+      .toggleInfo p {
+        color: #9ba1b0 !important;
+      }
+
+      .toggleBtn {
+        &.activeOff {
+          background-color: #232535 !important;
+          color: #9ba1b0 !important;
+          border: 1px solid #3d425b !important;
+
+          &:hover {
+            background-color: #2d3145 !important;
+            color: #f4f5f8 !important;
+          }
+        }
+      }
+    }
+  }
+
+  .auditLogCard {
+    background-color: #15161e !important;
+    border-color: #282a39 !important;
+
+    .searchInput,
+    .selectFilter {
+      background-color: #0d0e12 !important;
+      border-color: #282a39 !important;
+      color: #f4f5f8 !important;
+
+      &:focus {
+        border-color: #d3fb52 !important;
+      }
+    }
+
+    .refreshBtn {
+      background-color: #1e202b !important;
+      border-color: #282a39 !important;
+      color: #f4f5f8 !important;
+
+      &:hover:not(:disabled) {
+        background-color: #282a39 !important;
+        color: #d3fb52 !important;
+      }
+    }
+
+    .tableResponsive {
+      border-color: #282a39 !important;
+    }
+
+    .auditTable {
+      th {
+        background-color: #1a1c26 !important;
+        border-bottom-color: #282a39 !important;
+        color: #9ba1b0 !important;
+      }
+
+      td {
+        border-bottom-color: #282a39 !important;
+        color: #f4f5f8 !important;
+      }
+
+      tbody tr:hover {
+        background-color: #1e202b !important;
+      }
+    }
+
+    .actorName {
+      color: #f4f5f8 !important;
+    }
+
+    .roleTag {
+      background-color: #232535 !important;
+      color: #d3fb52 !important;
+      border: 1px solid #3d425b !important;
+    }
+
+    .actionBadge {
+      &.actionUpdate {
+        background-color: rgba(59, 130, 246, 0.15) !important;
+        color: #60a5fa !important;
+        border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      }
+      &.actionLock {
+        background-color: rgba(239, 68, 68, 0.15) !important;
+        color: #f87171 !important;
+        border: 1px solid rgba(239, 68, 68, 0.35) !important;
+      }
+      &.actionUnlock {
+        background-color: rgba(16, 185, 129, 0.15) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(16, 185, 129, 0.35) !important;
+      }
+      &.actionInit {
+        background-color: rgba(245, 158, 11, 0.15) !important;
+        color: #fbbf24 !important;
+        border: 1px solid rgba(245, 158, 11, 0.35) !important;
+      }
+      &.actionDefault {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        color: #9ba1b0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      }
+    }
+
+    .diffCell {
+      .oldVal {
+        background-color: rgba(239, 68, 68, 0.15) !important;
+        color: #f87171 !important;
+        border: 1px solid rgba(239, 68, 68, 0.3) !important;
+      }
+      .diffArrow {
+        color: #9ba1b0 !important;
+      }
+      .newVal {
+        background-color: rgba(16, 185, 129, 0.15) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(16, 185, 129, 0.3) !important;
+      }
+    }
+
+    .targetKey {
+      color: #f4f5f8 !important;
+    }
+
+    .reasonCell {
+      color: #9ba1b0 !important;
+    }
+
+    .pageBtn {
+      background-color: #1e202b !important;
+      border-color: #282a39 !important;
+      color: #f4f5f8 !important;
+
+      &:hover:not(:disabled) {
+        background-color: #282a39 !important;
+      }
+    }
+  }
+}

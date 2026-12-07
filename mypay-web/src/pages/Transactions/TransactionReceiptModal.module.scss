@@ -1,0 +1,996 @@
+@import '../../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(20, 21, 28, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalContent {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modalHeader {
+  padding: 20px 28px;
+  background: #14151c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+
+  .headerTitleGroup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .brandLogo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #d3fb52;
+      text-transform: lowercase;
+    }
+
+    .headerDivider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .headerSubtitle {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ca3af;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  .closeBtn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #d3fb52;
+    }
+  }
+}
+
+.receiptBody {
+  padding: 28px;
+  max-height: 76vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  /* Custom minimal scrollbar */
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+    margin: 10px 0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+/* ========================================================
+   Amount & Status Hero Banner
+   ======================================================== */
+.amountBanner {
+  text-align: center;
+  padding: 20px 24px;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  .statusIndicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .iconSuccess { color: #10b981; }
+    .iconFailed { color: #ef4444; }
+    .iconPending { color: #f59e0b; }
+
+    .statusText {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+
+      &.textSuccess { color: #10b981; }
+      &.textFailed { color: #ef4444; }
+      &.textPending { color: #f59e0b; }
+    }
+  }
+
+  .amountValue {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #14151c;
+    line-height: 1.1;
+
+    &.amountPositive {
+      color: #10b981;
+    }
+
+    &.amountNegative {
+      color: #14151c;
+    }
+  }
+
+  .typeBadgeRow {
+    display: flex;
+    justify-content: center;
+
+    .typeBadge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+
+      &.badgeDisburse {
+        background-color: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      &.badgeRepay {
+        background-color: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+      }
+      &.badgeTopUp {
+        background-color: #f5f3ff;
+        color: #6b21a8;
+        border: 1px solid #ddd6fe;
+      }
+      &.badgeWithdraw {
+        background-color: #fff7ed;
+        color: #9a3412;
+        border: 1px solid #fed7aa;
+      }
+      &.badgeTransfer {
+        background-color: #f0fdfa;
+        color: #115e59;
+        border: 1px solid #99f6e4;
+      }
+      &.badgeDefault {
+        background-color: #f3f4f6;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+      }
+    }
+  }
+}
+
+/* ========================================================
+   2-Column Structured Metadata Card
+   ======================================================== */
+.metadataCard {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 22px 26px;
+
+  .metadataTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #14151c;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .metadataGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .metaColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .metaItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+
+    .metaLabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #666666;
+      font-weight: 500;
+      white-space: nowrap;
+
+      svg {
+        color: #9ca3af;
+      }
+    }
+
+    .metaValue {
+      color: #14151c;
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .metaValueCode {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #14151c;
+      background: #f4f4f5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+
+      .copyBtn {
+        background: transparent;
+        border: none;
+        color: #666666;
+        cursor: pointer;
+        padding: 2px;
+        display: flex;
+        align-items: center;
+        border-radius: 4px;
+        transition: color 0.15s;
+
+        &:hover {
+          color: #14151c;
+        }
+
+        .copiedIcon {
+          color: #10b981;
+        }
+      }
+    }
+  }
+}
+
+/* ========================================================
+   Bank Info Card
+   ======================================================== */
+.bankInfoCard {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 20px 24px;
+
+  .bankCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14151c;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+
+    svg {
+      color: #666666;
+    }
+  }
+
+  .bankGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    @media (max-width: 650px) {
+      grid-template-columns: 1fr;
+    }
+
+    .bankCell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 14px;
+      background: #fafafa;
+      border-radius: 12px;
+      border: 1px solid #f0f0f0;
+
+      .bankCellLabel {
+        font-size: 11px;
+        font-weight: 600;
+        color: #666666;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .bankCellVal {
+        font-size: 13px;
+        font-weight: 600;
+        color: #14151c;
+      }
+
+      .bankCellValMono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 700;
+        color: #14151c;
+        letter-spacing: 0.05em;
+      }
+    }
+  }
+}
+
+/* ========================================================
+   Double-Entry Accounting Audit Trail
+   ======================================================== */
+.doubleEntrySection {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 20px 24px;
+
+  .doubleEntryHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14151c;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+
+    svg {
+      color: #666666;
+    }
+  }
+
+  .doubleEntryGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .entryCard {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .entryHeader {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .entryRole {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 3px 8px;
+        border-radius: 6px;
+        width: fit-content;
+        text-transform: uppercase;
+
+        &.debitBadge {
+          background: #14151c;
+          color: #ffffff;
+        }
+
+        &.creditBadge {
+          background: #10b981;
+          color: #ffffff;
+        }
+      }
+
+      .entryName {
+        font-size: 14px;
+        font-weight: 700;
+        color: #14151c;
+      }
+    }
+
+    .entryAccount {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #666666;
+      background: #f4f4f5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .entryFlow {
+      border-top: 1px dashed #e5e5e5;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .flowRow {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+
+        .flowLabel {
+          color: #666666;
+        }
+
+        .flowVal {
+          color: #14151c;
+          font-weight: 600;
+        }
+
+        .flowValNeg {
+          color: #ef4444;
+          font-weight: 700;
+        }
+
+        .flowValPos {
+          color: #10b981;
+          font-weight: 700;
+        }
+      }
+
+      .diffPillNeg {
+        margin-top: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ef4444;
+        background: #fef2f2;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-align: right;
+      }
+
+      .diffPillPos {
+        margin-top: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #10b981;
+        background: #f0fdf4;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-align: right;
+      }
+    }
+  }
+}
+
+/* ========================================================
+   Fallback Single Balance Card
+   ======================================================== */
+.singleBalanceCard {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 18px 24px;
+
+  .singleBalanceTitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .singleBalanceFlow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    .balanceCol {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .balanceLabel {
+        font-size: 11px;
+        color: #666666;
+      }
+
+      .balanceVal {
+        font-size: 15px;
+        font-weight: 600;
+        color: #14151c;
+      }
+
+      .balanceValPost {
+        font-size: 15px;
+        font-weight: 700;
+        color: #10b981;
+      }
+    }
+
+    .flowArrow {
+      color: #9ca3af;
+    }
+  }
+}
+
+/* ========================================================
+   Message Box
+   ======================================================== */
+.messageBox {
+  background: #f8f9fa;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .messageLabel {
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .messageContent {
+    font-size: 13px;
+    color: #14151c;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+/* ========================================================
+   Footer
+   ======================================================== */
+.modalFooter {
+  padding: 18px 28px;
+  background: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  .printBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #14151c;
+    color: #14151c;
+    background: transparent;
+    padding: 10px 18px;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #f4f4f5;
+    }
+  }
+
+  .closeActionBtn {
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #14151c;
+    color: #ffffff;
+    padding: 10px 24px;
+    border: none;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #000000;
+    }
+  }
+}
+
+/* ========================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .receiptBody {
+    scrollbar-width: thin;
+    scrollbar-color: #383b50 transparent;
+
+    &::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #383b50;
+
+      &:hover {
+        background: #4f536e;
+      }
+    }
+  }
+
+  .modalContent {
+    background-color: #15161e;
+    border-color: #282a39;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
+  .amountBanner {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .amountValue {
+      color: #f4f5f8;
+
+      &.amountNegative {
+        color: #f4f5f8;
+      }
+    }
+
+    .typeBadgeRow {
+      .typeBadge {
+        &.badgeDisburse {
+          background-color: rgba(16, 185, 129, 0.15);
+          color: #34d399;
+          border-color: rgba(16, 185, 129, 0.35);
+        }
+        &.badgeRepay {
+          background-color: rgba(59, 130, 246, 0.15);
+          color: #60a5fa;
+          border-color: rgba(59, 130, 246, 0.35);
+        }
+        &.badgeTopUp {
+          background-color: rgba(168, 85, 247, 0.15);
+          color: #c084fc;
+          border-color: rgba(168, 85, 247, 0.35);
+        }
+        &.badgeWithdraw {
+          background-color: rgba(249, 115, 22, 0.15);
+          color: #fb923c;
+          border-color: rgba(249, 115, 22, 0.35);
+        }
+        &.badgeTransfer {
+          background-color: rgba(20, 184, 166, 0.15);
+          color: #2dd4bf;
+          border-color: rgba(20, 184, 166, 0.35);
+        }
+        &.badgeDefault {
+          background-color: rgba(255, 255, 255, 0.08);
+          color: #9ba1b0;
+          border-color: rgba(255, 255, 255, 0.15);
+        }
+      }
+    }
+  }
+
+  .metadataCard {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .metadataTitle {
+      color: #f4f5f8;
+      border-color: #282a39;
+    }
+
+    .metaItem {
+      .metaLabel {
+        color: #9ba1b0;
+        svg {
+          color: #64748b;
+        }
+      }
+
+      .metaValue {
+        color: #f4f5f8;
+      }
+
+      .metaValueCode {
+        background-color: #282a39;
+        color: #f4f5f8;
+
+        .copyBtn {
+          color: #9ba1b0;
+          &:hover {
+            color: #f4f5f8;
+          }
+        }
+      }
+    }
+  }
+
+  .bankInfoCard {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .bankCardHeader {
+      color: #f4f5f8;
+      border-color: #282a39;
+      svg {
+        color: #9ba1b0;
+      }
+    }
+
+    .bankGrid .bankCell {
+      background-color: #15161e;
+      border-color: #282a39;
+
+      .bankCellLabel {
+        color: #9ba1b0;
+      }
+
+      .bankCellVal,
+      .bankCellValMono {
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .doubleEntrySection {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .doubleEntryHeader {
+      color: #f4f5f8;
+      svg {
+        color: #9ba1b0;
+      }
+    }
+
+    .entryCard {
+      background-color: #15161e;
+      border-color: #282a39;
+
+      .entryName {
+        color: #f4f5f8;
+      }
+
+      .entryAccount {
+        background-color: #282a39;
+        color: #9ba1b0;
+      }
+
+      .entryFlow {
+        border-color: #282a39;
+
+        .flowLabel {
+          color: #9ba1b0;
+        }
+
+        .flowVal {
+          color: #f4f5f8;
+        }
+      }
+    }
+  }
+
+  .singleBalanceCard {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .singleBalanceTitle {
+      color: #9ba1b0;
+    }
+
+    .singleBalanceFlow {
+      .balanceLabel {
+        color: #9ba1b0;
+      }
+
+      .balanceVal {
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .messageBox {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .messageLabel {
+      color: #9ba1b0;
+    }
+
+    .messageContent {
+      color: #f4f5f8;
+    }
+  }
+
+  .modalFooter {
+    background-color: #1b1c26;
+    border-color: #282a39;
+
+    .printBtn {
+      border-color: #393c50;
+      color: #f4f5f8;
+
+      &:hover {
+        background-color: #282a39;
+      }
+    }
+
+    .closeActionBtn {
+      background-color: #d3fb52;
+      color: #14151c;
+
+      &:hover {
+        background-color: #bceb36;
+      }
+    }
+  }
+}
+
+/* ========================================================
+   PRINT MEDIA STYLESHEET (A4 ACCOUNTING VOUCHER)
+   ======================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 15mm;
+  }
+
+  .modalOverlay {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .modalContent {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #14151c !important;
+    animation: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .receiptBody,
+  .receiptBody * {
+    visibility: visible !important;
+  }
+
+  .closeBtn,
+  .modalFooter,
+  .copyBtn {
+    display: none !important;
+  }
+
+  .modalHeader {
+    background: #ffffff !important;
+    border-bottom: 2px solid #14151c !important;
+    padding: 10px 0 !important;
+
+    .brandLogo {
+      color: #14151c !important;
+    }
+    .headerSubtitle {
+      color: #64748b !important;
+    }
+  }
+
+  .receiptBody {
+    overflow: visible !important;
+    padding: 16px 0 !important;
+    gap: 16px !important;
+    background: #ffffff !important;
+  }
+
+  .amountBanner {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #14151c !important;
+
+    .amountValue {
+      color: #14151c !important;
+      &.amountPositive { color: #166534 !important; }
+    }
+  }
+
+  .metadataCard,
+  .bankInfoCard,
+  .doubleEntrySection,
+  .singleBalanceCard,
+  .messageBox {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #14151c !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+
+    * {
+      color: #14151c !important;
+    }
+    .metaLabel, .bankCellLabel, .singleBalanceTitle, .flowLabel {
+      color: #64748b !important;
+    }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

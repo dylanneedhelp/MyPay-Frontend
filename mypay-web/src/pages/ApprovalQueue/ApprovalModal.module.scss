@@ -1,0 +1,819 @@
+@import '../../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(20, 21, 28, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalContent {
+  background-color: #ffffff;
+  border-radius: 24px;
+  width: 920px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e5e5;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHeader {
+  padding: 20px 28px;
+  border-bottom: 1px solid #e5e5e5;
+  background: #14151c;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: #9ca3af;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .closeBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #d3fb52;
+    }
+  }
+}
+
+.modalBody {
+  display: flex;
+  padding: 28px;
+  gap: 28px;
+  overflow-y: auto;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  .leftColumn {
+    flex: 1;
+    border-right: 1px solid #f0f0f0;
+    padding-right: 28px;
+
+    @media (max-width: 768px) {
+      border-right: none;
+      padding-right: 0;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 24px;
+    }
+  }
+
+  .rightColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.section {
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #666666;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 8px;
+  }
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.label {
+  color: #666666;
+}
+
+.value {
+  color: #14151c;
+  font-weight: 600;
+  text-align: right;
+}
+
+.highlightValue {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.proofImage {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  max-height: 200px;
+  object-fit: contain;
+  background: #fafafa;
+}
+
+.emptyImage {
+  padding: 32px;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 12px;
+  color: #666666;
+  font-style: italic;
+  font-size: 13px;
+  border: 1px dashed #e5e5e5;
+}
+
+// Valuation Card
+.valuationSection h3 {
+  font-size: 14px;
+  color: #14151c;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.valuationCard {
+  background-color: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.valRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.valLabel {
+  color: #666666;
+}
+
+.valValue {
+  color: #14151c;
+  font-weight: 600;
+}
+
+.valHighlight {
+  color: #10b981;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.divider {
+  height: 1px;
+  background-color: #e5e5e5;
+  margin: 16px 0;
+}
+
+.valNotes {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #14151c;
+
+  p {
+    margin-top: 8px;
+    line-height: 1.5;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px dashed #d1d5db;
+  }
+}
+
+// Actions
+.actionSection {
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+.rejectBtn {
+  flex: 1;
+  background-color: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #fee2e2;
+  }
+}
+
+.approveBtn {
+  flex: 2;
+  background-color: #14151c;
+  color: #ffffff;
+  border: 1px solid #14151c;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #000000;
+  }
+}
+
+// Double Check Confirmation & Rejection Dialogs
+.subModalOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.subDialogContent {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.subDialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+.subDialogBody {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.summaryCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+
+  .sLabel {
+    color: #64748b;
+  }
+  .sValue {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .sHighlight {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+}
+
+.warningBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #92400e;
+  font-size: 0.82rem;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #d97706;
+  }
+}
+
+.dangerBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #991b1b;
+  font-size: 0.82rem;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #dc2626;
+  }
+}
+
+.chipsLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.chipsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chipBtn {
+  font-size: 0.76rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+}
+
+.chipBtnActive {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+.reasonInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: #0f172a;
+  resize: vertical;
+  outline: none;
+  min-height: 80px;
+
+  &:focus {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+  }
+}
+
+.subDialogFooter {
+  padding: 16px 24px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dialogCancelBtn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+
+  &:hover {
+    background: #f1f5f9;
+  }
+}
+
+.dialogApproveBtn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background: #1e293b;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.dialogRejectBtn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background: #b91c1c;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ========================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .modalContent {
+    background-color: #15161e;
+    border-color: #282a39;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .modalHeader {
+    background: #14151c;
+    border-color: #282a39;
+
+    h2 {
+      color: #f4f5f8;
+    }
+  }
+
+  .modalBody {
+    .leftColumn {
+      border-color: #282a39;
+    }
+  }
+
+  .section {
+    h3 {
+      color: #9ba1b0;
+      border-color: #282a39;
+    }
+  }
+
+  .label {
+    color: #9ba1b0;
+  }
+
+  .value {
+    color: #f4f5f8;
+  }
+
+  .proofImage {
+    background: #1b1c26;
+    border-color: #282a39;
+  }
+
+  .emptyImage {
+    background: #1b1c26;
+    border-color: #282a39;
+    color: #9ba1b0;
+  }
+
+  .valuationSection h3 {
+    color: #f4f5f8;
+  }
+
+  .valuationCard {
+    background-color: #1b1c26;
+    border-color: #282a39;
+  }
+
+  .valLabel {
+    color: #9ba1b0;
+  }
+
+  .valValue {
+    color: #f4f5f8;
+  }
+
+  .divider {
+    background-color: #282a39;
+  }
+
+  .valNotes {
+    color: #f4f5f8;
+
+    p {
+      background: #15161e;
+      border-color: #282a39;
+      color: #f4f5f8;
+    }
+  }
+
+  .rejectBtn {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+
+    &:hover {
+      background-color: rgba(239, 68, 68, 0.25);
+    }
+  }
+
+  .approveBtn {
+    background-color: #d3fb52;
+    border-color: #d3fb52;
+    color: #14151c;
+
+    &:hover {
+      background-color: #bceb36;
+    }
+  }
+
+  .subDialogContent {
+    background: #15161e;
+    border-color: #282a39;
+  }
+
+  .subDialogHeader {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    h3 {
+      color: #f4f5f8;
+    }
+  }
+
+  .subDialogBody {
+    background: #15161e;
+  }
+
+  .summaryCard {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    .summaryRow {
+      .sLabel {
+        color: #9ba1b0;
+      }
+      .sValue {
+        color: #f4f5f8;
+      }
+      .sHighlight {
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .chipsLabel {
+    color: #9ba1b0;
+  }
+
+  .chipBtn {
+    background: #1b1c26;
+    border-color: #282a39;
+    color: #f4f5f8;
+
+    &:hover {
+      background: #282a39;
+      border-color: #393c50;
+    }
+  }
+
+  .chipBtnActive {
+    background: #d3fb52 !important;
+    color: #14151c !important;
+    border-color: #d3fb52 !important;
+  }
+
+  .reasonInput {
+    background: #1b1c26;
+    border-color: #282a39;
+    color: #f4f5f8;
+
+    &:focus {
+      border-color: #d3fb52;
+      box-shadow: 0 0 0 2px rgba(211, 251, 82, 0.2);
+    }
+  }
+
+  .subDialogFooter {
+    background: #1b1c26;
+    border-color: #282a39;
+  }
+
+  .dialogCancelBtn {
+    background: #15161e;
+    border-color: #282a39;
+    color: #f4f5f8;
+
+    &:hover {
+      background: #282a39;
+    }
+  }
+
+  .dialogApproveBtn {
+    background: #d3fb52;
+    color: #14151c;
+
+    &:hover:not(:disabled) {
+      background: #bceb36;
+    }
+  }
+}
+
+/* ========================================================
+   PRINT MEDIA STYLESHEET (APPRAISAL MEMORANDUM)
+   ======================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 15mm;
+  }
+
+  .modalOverlay {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .modalContent {
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #14151c !important;
+    animation: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .modalBody,
+  .modalBody * {
+    visibility: visible !important;
+  }
+
+  .closeBtn,
+  .actionSection,
+  .subModalOverlay,
+  .subDialogContent {
+    display: none !important;
+  }
+
+  .modalHeader {
+    background: #ffffff !important;
+    border-bottom: 2px solid #14151c !important;
+    padding: 10px 0 !important;
+
+    h2 {
+      color: #14151c !important;
+    }
+    .ticketBadge {
+      background: #f1f5f9 !important;
+      color: #14151c !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+  }
+
+  .modalBody {
+    overflow: visible !important;
+    padding: 16px 0 !important;
+    background: #ffffff !important;
+  }
+
+  .leftSection,
+  .rightSection,
+  .summaryCard,
+  .sectionCard,
+  .valuationCard,
+  .decisionCard {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #14151c !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+
+    * {
+      color: #14151c !important;
+    }
+    .sLabel, .cLabel, .mLabel {
+      color: #64748b !important;
+    }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

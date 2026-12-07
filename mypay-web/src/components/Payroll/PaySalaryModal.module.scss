@@ -1,0 +1,471 @@
+@import '../../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modalContent {
+  background: $color-pure-white;
+  border-radius: $radius-cards;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.25s ease;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid $color-hairline;
+
+  .headerTitleBox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .iconCircle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(211, 251, 82, 0.35);
+      color: $color-carbon-ink;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: $color-carbon-ink;
+      margin: 0;
+    }
+
+    p {
+      font-size: 12px;
+      color: $color-ash;
+      margin: 2px 0 0;
+    }
+  }
+
+  .closeBtn {
+    background: transparent;
+    border: none;
+    color: $color-ash;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f1f5f9;
+      color: $color-carbon-ink;
+    }
+  }
+}
+
+.summaryCard {
+  background: #f8fafc;
+  border-bottom: 1px solid $color-hairline;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .summaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+
+    .summaryLabel {
+      color: $color-ash;
+    }
+
+    .summaryValue {
+      color: $color-carbon-ink;
+      font-weight: 600;
+    }
+
+    .netSalaryHighlight {
+      font-size: 18px;
+      font-weight: 800;
+      color: #059669;
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 4px 0;
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  padding: 10px 16px;
+  margin: 16px 24px 0;
+  border-radius: $radius-buttons;
+}
+
+.formBody {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .recipientCard {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .recipientHeader {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: $color-carbon-ink;
+    }
+
+    .recipientGrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+
+      @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inputCol {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .subLabel {
+        font-size: 11px;
+        font-weight: 600;
+        color: $color-ash;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .formLabel {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: $color-carbon-ink;
+    }
+
+    .labelWithAction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .generateBtn {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: transparent;
+        border: 1px dashed #cbd5e1;
+        border-radius: $radius-pills;
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+
+        &:hover {
+          background: #f1f5f9;
+          border-color: $color-carbon-ink;
+          color: $color-carbon-ink;
+        }
+      }
+    }
+
+    .selectInput,
+    .textInput,
+    .textareaInput {
+      padding: 10px 14px;
+      border: 1px solid $color-hairline;
+      border-radius: $radius-buttons;
+      font-size: 13px;
+      color: $color-carbon-ink;
+      outline: none;
+      background: $color-pure-white;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: $color-carbon-ink;
+      }
+    }
+
+    .textareaInput {
+      resize: vertical;
+    }
+
+    .helperText {
+      font-size: 11px;
+      color: $color-ash;
+    }
+
+    .methodPillRow {
+      display: flex;
+      gap: 10px;
+
+      .methodPill {
+        flex: 1;
+        padding: 9px 12px;
+        border-radius: $radius-buttons;
+        border: 1px solid $color-hairline;
+        background: #f8fafc;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #f1f5f9;
+        }
+
+        &.methodActive {
+          background: $color-carbon-ink;
+          color: $color-voltage-lime;
+          border-color: $color-carbon-ink;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+  }
+
+  .actionRow {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+
+    .cancelBtn {
+      padding: 10px 18px;
+      border-radius: $radius-buttons;
+      border: 1px solid $color-hairline;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-ash;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: #f8fafc;
+        color: $color-carbon-ink;
+      }
+    }
+
+    .confirmBtn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: $radius-buttons;
+      border: none;
+      background: $color-carbon-ink;
+      color: $color-voltage-lime;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 21, 28, 0.2);
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: lighten(#14151c, 8%);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ========================================================
+   DARK MODE OVERRIDES - HIGH CONTRAST
+   ======================================================== */
+:global([data-theme="dark"]) {
+  .modalContent {
+    background: #15161e;
+    border: 1px solid #282a39;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .modalHeader {
+    border-color: #282a39;
+
+    .headerTitleBox {
+      .iconCircle {
+        background: rgba(211, 251, 82, 0.2);
+        color: #d3fb52;
+      }
+
+      h3 {
+        color: #f4f5f8;
+      }
+
+      p {
+        color: #9ba1b0;
+      }
+    }
+
+    .closeBtn {
+      color: #9ba1b0;
+      &:hover {
+        background: #282a39;
+        color: #f4f5f8;
+      }
+    }
+  }
+
+  .summaryCard {
+    background: #1b1c26;
+    border-color: #282a39;
+
+    .summaryRow {
+      .summaryLabel {
+        color: #9ba1b0;
+      }
+      .summaryValue {
+        color: #f4f5f8;
+      }
+      .netSalaryHighlight {
+        color: #10b981;
+      }
+    }
+
+    .divider {
+      background: #282a39;
+    }
+  }
+
+  .formBody {
+    .recipientCard {
+      background: #1b1c26;
+      border-color: #282a39;
+
+      .recipientRow {
+        .recLabel {
+          color: #9ba1b0;
+        }
+        .recValue {
+          color: #f4f5f8;
+        }
+      }
+    }
+
+    .inputGroup {
+      label {
+        color: #f4f5f8;
+      }
+
+      input,
+      select,
+      textarea {
+        background-color: #15161e;
+        border-color: #282a39;
+        color: #f4f5f8;
+
+        &:focus {
+          border-color: #d3fb52;
+        }
+      }
+
+      .methodPillRow {
+        .methodPill {
+          background: #1b1c26;
+          border-color: #282a39;
+          color: #9ba1b0;
+
+          &:hover {
+            background: #282a39;
+          }
+
+          &.methodActive {
+            background: #d3fb52;
+            color: #14151c;
+            border-color: #d3fb52;
+          }
+        }
+      }
+    }
+
+    .actionRow {
+      .cancelBtn {
+        border-color: #282a39;
+        color: #9ba1b0;
+
+        &:hover:not(:disabled) {
+          background: #1b1c26;
+          color: #f4f5f8;
+        }
+      }
+
+      .confirmBtn {
+        background: #d3fb52;
+        color: #14151c;
+
+        &:hover:not(:disabled) {
+          background: #bceb36;
+        }
+      }
+    }
+  }
+}

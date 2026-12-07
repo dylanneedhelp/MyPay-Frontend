@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "mypay-mobile",
+    "slug": "mypay-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cho phép MyPay truy cập máy ảnh để quét mã QR chấm công văn phòng."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6b8050e4-cf3a-4045-867c-578d15ef0901"
+      }
+    },
+    "owner": "dangle04"
+  }
+}
